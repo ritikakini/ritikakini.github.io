@@ -1,0 +1,149 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "background": null,
+  "width": 460,
+  "height": 330,
+  "title": {
+    "text": "Solihull produces nearly three times the output per resident of Walsall",
+    "subtitle": [
+      "Economic output (GVA) per resident, \u00a3, current prices, 2024. England: \u00a338,095.",
+      "Source: ONS regional accounts, via PP434 course data."
+    ]
+  },
+  "projection": {
+    "type": "mercator"
+  },
+  "data": {
+    "url": "https://raw.githubusercontent.com/jhellingsdata/LSE-PP434/main/weeks/week07/data/msa/gva_per_head_LAD_ENG.csv"
+  },
+  "transform": [
+    {
+      "filter": "toString(datum.date) == '2024'"
+    },
+    {
+      "lookup": "geo_id",
+      "from": {
+        "data": {
+          "url": "https://raw.githubusercontent.com/jhellingsdata/map-data/refs/heads/main/gbr/sa/msa002_west_midlands/LAD.json",
+          "format": {
+            "type": "topojson",
+            "feature": "geog"
+          }
+        },
+        "key": "properties.id"
+      },
+      "as": "geo"
+    },
+    {
+      "filter": "isValid(datum.geo)"
+    },
+    {
+      "calculate": "toNumber(datum.value)",
+      "as": "gva"
+    },
+    {
+      "calculate": "datum.geo.properties.name",
+      "as": "council"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "geoshape",
+        "stroke": "white",
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "shape": {
+          "field": "geo",
+          "type": "geojson"
+        },
+        "color": {
+          "field": "gva",
+          "type": "quantitative",
+          "title": "GVA per head (\u00a3)",
+          "scale": {
+            "scheme": "blues"
+          },
+          "legend": {
+            "orient": "right",
+            "gradientLength": 180,
+            "format": ",.0f",
+            "labelExpr": "'\u00a3' + datum.label"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "council",
+            "title": "Council"
+          },
+          {
+            "field": "gva",
+            "type": "quantitative",
+            "format": ",.0f",
+            "title": "GVA per head (\u00a3)"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "calculate": "geoCentroid(null, datum.geo)",
+          "as": "centroid"
+        },
+        {
+          "calculate": "datum.centroid[0]",
+          "as": "lon"
+        },
+        {
+          "calculate": "datum.centroid[1]",
+          "as": "lat"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 10,
+        "fontWeight": 500
+      },
+      "encoding": {
+        "longitude": {
+          "field": "lon",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "lat",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "council"
+        },
+        "color": {
+          "condition": {
+            "test": "datum.gva > 45000",
+            "value": "white"
+          },
+          "value": "#1b2430"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "font": "IBM Plex Sans, Segoe UI, Helvetica, Arial, sans-serif",
+    "legend": {
+      "labelColor": "#5b6573",
+      "titleColor": "#5b6573",
+      "titleFontWeight": "normal"
+    },
+    "title": {
+      "color": "#1b2430",
+      "subtitleColor": "#5b6573",
+      "anchor": "start",
+      "fontSize": 16,
+      "subtitleFontSize": 11
+    }
+  }
+}

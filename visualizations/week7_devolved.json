@@ -1,0 +1,197 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "background": null,
+  "width": 380,
+  "height": 480,
+  "title": {
+    "text": "Scotland leads the devolved nations on output per person",
+    "subtitle": [
+      "GDP per head, \u00a3, current prices, 2024. Circles placed at each capital (latitude and longitude),",
+      "sized by GDP per head. UK: \u00a341,627. Source: ONS Regional economic activity by GDP, 1998 to 2024."
+    ]
+  },
+  "projection": {
+    "type": "mercator"
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/jhellingsdata/map-data/refs/heads/main/gbr/CTRY_UK.json",
+        "format": {
+          "type": "topojson",
+          "feature": "geog"
+        }
+      },
+      "mark": {
+        "type": "geoshape",
+        "stroke": "white",
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "color": {
+          "condition": {
+            "test": "datum.properties.name == 'England'",
+            "value": "#f0ebe0"
+          },
+          "value": "#e3d8c1"
+        },
+        "tooltip": {
+          "field": "properties.name",
+          "title": "Country"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "nation": "Scotland",
+            "capital": "Edinburgh",
+            "latitude": 55.9533,
+            "longitude": -3.1883,
+            "gdp_per_head": 39441
+          },
+          {
+            "nation": "Northern Ireland",
+            "capital": "Belfast",
+            "latitude": 54.5973,
+            "longitude": -5.9301,
+            "gdp_per_head": 35108
+          },
+          {
+            "nation": "Wales",
+            "capital": "Cardiff",
+            "latitude": 51.4816,
+            "longitude": -3.1791,
+            "gdp_per_head": 31484
+          }
+        ]
+      },
+      "layer": [
+        {
+          "mark": {
+            "type": "circle",
+            "color": "#1f5f7a",
+            "opacity": 0.5,
+            "stroke": "#1f5f7a",
+            "strokeWidth": 1.5
+          },
+          "encoding": {
+            "longitude": {
+              "field": "longitude",
+              "type": "quantitative"
+            },
+            "latitude": {
+              "field": "latitude",
+              "type": "quantitative"
+            },
+            "size": {
+              "field": "gdp_per_head",
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  0,
+                  45000
+                ],
+                "range": [
+                  0,
+                  1700
+                ]
+              },
+              "legend": null
+            },
+            "tooltip": [
+              {
+                "field": "nation",
+                "title": "Nation"
+              },
+              {
+                "field": "capital",
+                "title": "Point placed at"
+              },
+              {
+                "field": "gdp_per_head",
+                "title": "GDP per head (\u00a3)",
+                "format": ",.0f"
+              },
+              {
+                "field": "latitude",
+                "title": "Latitude"
+              },
+              {
+                "field": "longitude",
+                "title": "Longitude"
+              }
+            ]
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "dx": 26,
+            "dy": -6,
+            "fontSize": 12,
+            "fontWeight": 600,
+            "color": "#1b2430"
+          },
+          "encoding": {
+            "longitude": {
+              "field": "longitude",
+              "type": "quantitative"
+            },
+            "latitude": {
+              "field": "latitude",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "nation"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "dx": 26,
+            "dy": 9,
+            "fontSize": 12,
+            "color": "#1b2430"
+          },
+          "transform": [
+            {
+              "calculate": "'\u00a3' + format(datum.gdp_per_head, ',.0f')",
+              "as": "label"
+            }
+          ],
+          "encoding": {
+            "longitude": {
+              "field": "longitude",
+              "type": "quantitative"
+            },
+            "latitude": {
+              "field": "latitude",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "label"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "font": "IBM Plex Sans, Segoe UI, Helvetica, Arial, sans-serif",
+    "title": {
+      "color": "#1b2430",
+      "subtitleColor": "#5b6573",
+      "anchor": "start",
+      "fontSize": 16,
+      "subtitleFontSize": 11
+    }
+  }
+}
