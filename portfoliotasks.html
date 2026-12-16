@@ -112,9 +112,10 @@
 
         <section class="week" id="week7">
             <p class="week-number">Week 7</p>
-            <h2>Task title</h2>
-            <p>Describe this week’s task and what the chart shows.</p>
-            <figure id="chart7"></figure>
+            <h2>Chloropleth Maps</h2>
+            <p>Two Maps showing Gross Value Adde (GVA) or the value added in production/services minus the cost of inputs in the UK and West Midlands Combined Autority.</p>
+            <figure id="chart7a"></figure>
+            <figure id="chart7b"></figure>
         </section>
 
         <section class="week" id="week8">
@@ -186,8 +187,15 @@
     let week5_spec1 = "visualizations/week5_api.json";
     vegaEmbed('#chart5_api', week5_spec1);
 
-    // Weeks 4 to 11 work the same way, using #chart4 ... #chart11
-    // Any week without a chart shows a "Chart coming soon" box.
+
+
+     // Week 7
+    let week7_spec1 = "visualizations/week7_devolved.json";
+    vegaEmbed('#chart7a', week7_spec1);
+
+    let week7_spec2 = "visualizations/week7_wmca.json";
+    vegaEmbed('#chart7b', week7_spec2);
+    
 
     // Highlight the week you're currently reading in the sidebar
     const links = document.querySelectorAll(".week-nav a");
