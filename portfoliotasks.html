@@ -100,6 +100,12 @@
             <p>The elements needed to call the data are the base URL, the timeseries call, the series ID for CPI/Inflation specifically, and the data ID for this particular dataset.</p>
             <p>The data is formatted as a JSON file. It is not tidy/cleaned as all the data is stored as text.</p>
             <p>The full URL: https://api.beta.ons.gov.uk/v1/data?uri=/economy/inflationandpriceindices/timeseries/d7g7/mm23</p>
+
+
+            <h3>Scraper: the UK’s largest urban areas</h3>
+            <figure id="chart5_scrape"></figure>
+            <p><a href="https://colab.research.google.com/drive/1dKLLtLhhz3FF1CUQfzaQmvgcDFEEuFcP?usp=sharing" target="_blank">Google Colab notebook</a></p>
+            <p>The data was scraped from Wikipedia, sourced from ONS census data. Challenges: data is from 2011, recent census has not been published.</p>
             
         </section>
 
@@ -190,8 +196,14 @@
     let week5_spec1 = "visualizations/week5_api.json";
     vegaEmbed('#chart5_api', week5_spec1);
 
+    let week5_spec2 = "visualizations/week5_scrape.json";
+    vegaEmbed('#chart5_scrape', week5_spec2);
 
 
+
+
+
+    
      // Week 7
     let week7_spec1 = "visualizations/week7_devolved.json";
     vegaEmbed('#chart7a', week7_spec1);
