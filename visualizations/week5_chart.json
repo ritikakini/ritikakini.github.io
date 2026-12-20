@@ -1,0 +1,141 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "background": null,
+  "width": 420,
+  "title": {
+    "text": "The UK\u2019s 15 most populous urban areas",
+    "subtitle": [
+      "Population at the 2011 census. West Midlands highlighted.",
+      "Source: Wikipedia, List of urban areas in the United Kingdom (ONS figures), scraped with Python."
+    ]
+  },
+  "data": {
+    "url": "visualizations/week5_data.csv"
+  },
+  "transform": [
+    {
+      "filter": "datum.rank <= 15"
+    },
+    {
+      "calculate": "datum.population_2011 / 1000000",
+      "as": "pop_m"
+    }
+  ],
+  "height": {
+    "step": 22
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "cornerRadiusEnd": 3
+      },
+      "encoding": {
+        "y": {
+          "field": "urban_area",
+          "type": "nominal",
+          "sort": {
+            "field": "rank",
+            "op": "min",
+            "order": "ascending"
+          },
+          "axis": {
+            "title": null,
+            "domain": false,
+            "ticks": false,
+            "labelColor": "#1b2430",
+            "labelFontSize": 12
+          }
+        },
+        "x": {
+          "field": "pop_m",
+          "type": "quantitative",
+          "axis": {
+            "title": "Population (millions)",
+            "domain": false,
+            "ticks": false,
+            "format": ".0f"
+          }
+        },
+        "color": {
+          "condition": {
+            "test": "datum.urban_area == 'West Midlands'",
+            "value": "#1f7a72"
+          },
+          "value": "#b7c3c9"
+        },
+        "tooltip": [
+          {
+            "field": "urban_area",
+            "title": "Urban area"
+          },
+          {
+            "field": "population_2011",
+            "title": "Population (2011)",
+            "format": ","
+          },
+          {
+            "field": "density_per_km2",
+            "title": "People per km\u00b2",
+            "format": ","
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 5,
+        "color": "#1b2430",
+        "fontSize": 11
+      },
+      "transform": [
+        {
+          "calculate": "format(datum.pop_m, '.1f') + 'm'",
+          "as": "label"
+        }
+      ],
+      "encoding": {
+        "y": {
+          "field": "urban_area",
+          "type": "nominal",
+          "sort": {
+            "field": "rank",
+            "op": "min",
+            "order": "ascending"
+          }
+        },
+        "x": {
+          "field": "pop_m",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "label"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "font": "Source Sans 3, Segoe UI, Helvetica, Arial, sans-serif",
+    "axis": {
+      "labelColor": "#5b6573",
+      "titleColor": "#5b6573",
+      "gridColor": "#eceef1",
+      "labelFontSize": 11,
+      "titleFontSize": 12,
+      "titleFontWeight": "normal",
+      "labelLimit": 220
+    },
+    "title": {
+      "color": "#1b2430",
+      "subtitleColor": "#5b6573",
+      "anchor": "start",
+      "fontSize": 16,
+      "subtitleFontSize": 12
+    }
+  }
+}
