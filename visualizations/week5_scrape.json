@@ -5,7 +5,7 @@
   "title": {
     "text": "The UK\u2019s 15 most populous urban areas",
     "subtitle": [
-      "Population at the 2011 census. West Midlands highlighted.",
+      "Population at the 2011 census.",
       "Source: Wikipedia, List of urban areas in the United Kingdom (ONS figures), scraped with Python."
     ]
   },
@@ -58,11 +58,7 @@
           }
         },
         "color": {
-          "condition": {
-            "test": "datum.urban_area == 'West Midlands'",
-            "value": "#1f7a72"
-          },
-          "value": "#b7c3c9"
+          "value": "#1f7a72"
         },
         "tooltip": [
           {
