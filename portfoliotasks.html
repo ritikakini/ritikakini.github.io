@@ -129,9 +129,12 @@
 
         <section class="week" id="week8">
             <p class="week-number">Week 8</p>
-            <h2>Task title</h2>
-            <p>Describe this week’s task and what the chart shows.</p>
-            <figure id="chart8"></figure>
+            <h2>Big Data</h2>
+            <p>How have food menu prices changed since Covid?</p>
+            <h3>How much have prices changed from 2020 to 2025, and what prices have changed substantially?</h3>
+            <figure id="chart8a"></figure>
+            <h3>How much have prices changed over time with prices indexed to 2020 levels?</h3>
+            <figure id="chart8b"></figure>
         </section>
 
         <section class="week" id="week9">
@@ -210,6 +213,13 @@
 
     let week7_spec2 = "visualizations/week7_wmca.json";
     vegaEmbed('#chart7b', week7_spec2);
+
+    // Week 8
+    let week8_spec1 = "visualizations/week8_bar.json";
+    vegaEmbed('#chart8a', week8_spec1);
+
+    let week8_spec2 = "visualizations/week8_line.json";
+    vegaEmbed('#chart8b', week8_spec2);
     
 
     // Highlight the week you're currently reading in the sidebar
