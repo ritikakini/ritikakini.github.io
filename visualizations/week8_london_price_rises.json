@@ -1,0 +1,142 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "background": null,
+  "width": 420,
+  "title": {
+    "text": "How much menu prices rose in London since Covid",
+    "subtitle": [
+      "Change in the median menu price of 12 items in London, 2020 to 2025.",
+      "Source: LSE Growth Lab, AutoCPI (menu photos)."
+    ]
+  },
+  "data": {
+    "url": "visualizations/week8_bar_data.csv"
+  },
+  "height": {
+    "step": 24
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "color": "#1f7a72",
+        "cornerRadiusEnd": 3
+      },
+      "encoding": {
+        "y": {
+          "field": "Item",
+          "type": "nominal",
+          "sort": {
+            "field": "pct_change",
+            "op": "max",
+            "order": "descending"
+          },
+          "axis": {
+            "title": null,
+            "domain": false,
+            "ticks": false,
+            "labelColor": "#1b2430",
+            "labelFontSize": 12
+          }
+        },
+        "x": {
+          "field": "pct_change",
+          "type": "quantitative",
+          "axis": {
+            "title": "Change in median price, 2020 to 2025 (%)",
+            "domain": false,
+            "ticks": false
+          }
+        },
+        "tooltip": [
+          {
+            "field": "Item",
+            "title": "Item"
+          },
+          {
+            "field": "price_2020",
+            "title": "Median 2020 (\u00a3)",
+            "format": ".2f"
+          },
+          {
+            "field": "price_2025",
+            "title": "Median 2025 (\u00a3)",
+            "format": ".2f"
+          },
+          {
+            "field": "pct_change",
+            "title": "Change (%)",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 5,
+        "color": "#1b2430",
+        "fontSize": 11
+      },
+      "transform": [
+        {
+          "calculate": "'+' + format(datum.pct_change, '.0f') + '%'",
+          "as": "label"
+        }
+      ],
+      "encoding": {
+        "y": {
+          "field": "Item",
+          "type": "nominal",
+          "sort": {
+            "field": "pct_change",
+            "op": "max",
+            "order": "descending"
+          }
+        },
+        "x": {
+          "field": "pct_change",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "label"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "font": "Source Sans 3, Segoe UI, Helvetica, Arial, sans-serif",
+    "axis": {
+      "labelColor": "#5b6573",
+      "titleColor": "#5b6573",
+      "gridColor": "#eceef1",
+      "labelFontSize": 11,
+      "titleFontSize": 12,
+      "titleFontWeight": "normal",
+      "labelLimit": 220
+    },
+    "header": {
+      "labelFont": "Source Sans 3, Segoe UI, Helvetica, Arial, sans-serif",
+      "labelFontSize": 12,
+      "labelColor": "#1b2430",
+      "labelFontWeight": 600
+    },
+    "title": {
+      "color": "#1b2430",
+      "subtitleColor": "#5b6573",
+      "anchor": "start",
+      "fontSize": 16,
+      "subtitleFontSize": 12
+    }
+  },
+  "transform": [
+    {
+      "calculate": "upper(substring(datum.item, 0, 1)) + substring(datum.item, 1)",
+      "as": "Item"
+    }
+  ]
+}

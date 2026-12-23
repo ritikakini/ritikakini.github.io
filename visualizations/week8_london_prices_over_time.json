@@ -1,0 +1,174 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "background": null,
+  "title": {
+    "text": "Median menu prices in London since Covid",
+    "subtitle": [
+      "Median menu price of each item, indexed to 2020 = 100, 2019 to 2025. Medians based on fewer than 20 prices are left out.",
+      "Source: LSE Growth Lab, AutoCPI (menu photos)."
+    ]
+  },
+  "data": {
+    "url": "visualizations/week8_line_data.csv"
+  },
+  "transform": [
+    {
+      "calculate": "datetime(datum.year, 0, 1)",
+      "as": "yr"
+    },
+    {
+      "calculate": "upper(substring(datum.item, 0, 1)) + substring(datum.item, 1)",
+      "as": "Item"
+    }
+  ],
+  "facet": {
+    "field": "Item",
+    "type": "nominal",
+    "title": null,
+    "header": {
+      "labelAnchor": "start"
+    }
+  },
+  "columns": 4,
+  "spec": {
+    "width": 150,
+    "height": 90,
+    "layer": [
+      {
+        "transform": [
+          {
+            "filter": "datum.year == 2020"
+          }
+        ],
+        "mark": {
+          "type": "rule",
+          "strokeDash": [
+            3,
+            3
+          ],
+          "color": "#9aa3ad"
+        },
+        "encoding": {
+          "y": {
+            "datum": 100,
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                80,
+                165
+              ]
+            }
+          }
+        }
+      },
+      {
+        "mark": {
+          "type": "line",
+          "color": "#1f7a72",
+          "strokeWidth": 2,
+          "point": {
+            "size": 18,
+            "filled": true,
+            "color": "#1f7a72"
+          }
+        },
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "temporal",
+            "axis": {
+              "title": null,
+              "format": "%Y",
+              "values": [
+                {
+                  "year": 2019
+                },
+                {
+                  "year": 2022
+                },
+                {
+                  "year": 2025
+                }
+              ],
+              "grid": false
+            }
+          },
+          "y": {
+            "field": "index_2020",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                80,
+                165
+              ]
+            },
+            "axis": {
+              "title": null,
+              "values": [
+                80,
+                100,
+                120,
+                140,
+                160
+              ],
+              "domain": false,
+              "ticks": false
+            }
+          },
+          "tooltip": [
+            {
+              "field": "Item",
+              "title": "Item"
+            },
+            {
+              "field": "year",
+              "title": "Year"
+            },
+            {
+              "field": "median_price",
+              "title": "Median price (\u00a3)",
+              "format": ".2f"
+            },
+            {
+              "field": "index_2020",
+              "title": "Index (2020 = 100)",
+              "format": ".1f"
+            },
+            {
+              "field": "prices",
+              "title": "Prices"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "font": "Source Sans 3, Segoe UI, Helvetica, Arial, sans-serif",
+    "axis": {
+      "labelColor": "#5b6573",
+      "titleColor": "#5b6573",
+      "gridColor": "#eceef1",
+      "labelFontSize": 11,
+      "titleFontSize": 12,
+      "titleFontWeight": "normal",
+      "labelLimit": 220
+    },
+    "header": {
+      "labelFont": "Source Sans 3, Segoe UI, Helvetica, Arial, sans-serif",
+      "labelFontSize": 12,
+      "labelColor": "#1b2430",
+      "labelFontWeight": 600
+    },
+    "title": {
+      "color": "#1b2430",
+      "subtitleColor": "#5b6573",
+      "anchor": "start",
+      "fontSize": 16,
+      "subtitleFontSize": 12
+    }
+  }
+}
