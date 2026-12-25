@@ -1,0 +1,85 @@
+item,year,median_price,prices,index_2020
+cappuccino,2019,2.7,1045,100.0
+cappuccino,2020,2.7,706,100.0
+cappuccino,2021,2.8,965,103.7
+cappuccino,2022,3.0,1915,111.1
+cappuccino,2023,3.2,2841,118.5
+cappuccino,2024,3.5,3272,129.6
+cappuccino,2025,3.6,4432,133.3
+cheeseburger,2019,7.58,560,101.4
+cheeseburger,2020,7.47,364,100.0
+cheeseburger,2021,6.99,436,93.6
+cheeseburger,2022,8.95,852,119.8
+cheeseburger,2023,10.65,1102,142.6
+cheeseburger,2024,10.25,1295,137.2
+cheeseburger,2025,11.95,1531,160.0
+chicken tikka masala,2019,8.5,167,97.7
+chicken tikka masala,2020,8.7,118,100.0
+chicken tikka masala,2021,8.5,186,97.7
+chicken tikka masala,2022,9.7,324,111.5
+chicken tikka masala,2023,10.5,373,120.7
+chicken tikka masala,2024,10.95,496,125.9
+chicken tikka masala,2025,10.95,549,125.9
+croissant,2019,2.9,291,116.0
+croissant,2020,2.5,229,100.0
+croissant,2021,3.0,341,120.0
+croissant,2022,3.2,617,128.0
+croissant,2023,3.5,1194,140.0
+croissant,2024,3.65,1453,146.0
+croissant,2025,4.0,1841,160.0
+english breakfast,2019,4.9,257,93.0
+english breakfast,2020,5.27,184,100.0
+english breakfast,2021,5.5,257,104.4
+english breakfast,2022,5.95,547,112.9
+english breakfast,2023,5.9,855,112.0
+english breakfast,2024,7.5,1007,142.3
+english breakfast,2025,6.99,1347,132.6
+fish & chips,2019,12.5,725,100.0
+fish & chips,2020,12.5,323,100.0
+fish & chips,2021,12.5,308,100.0
+fish & chips,2022,13.99,703,111.9
+fish & chips,2023,15.0,1056,120.0
+fish & chips,2024,16.9,1131,135.2
+fish & chips,2025,17.0,1472,136.0
+flat white,2019,2.7,636,96.4
+flat white,2020,2.8,448,100.0
+flat white,2021,2.85,701,101.8
+flat white,2022,3.0,1436,107.1
+flat white,2023,3.25,2128,116.1
+flat white,2024,3.5,2678,125.0
+flat white,2025,3.6,3743,128.6
+guinness,2019,4.15,86,84.3
+guinness,2020,4.93,60,100.0
+guinness,2021,5.0,110,101.5
+guinness,2022,5.0,176,101.4
+guinness,2023,5.6,229,113.7
+guinness,2024,6.0,291,121.8
+guinness,2025,6.0,370,121.8
+latte,2019,2.95,1619,98.3
+latte,2020,3.0,1112,100.0
+latte,2021,3.0,1771,100.0
+latte,2022,3.3,3596,110.0
+latte,2023,3.5,5736,116.7
+latte,2024,3.8,7448,126.7
+latte,2025,4.0,11803,133.3
+margherita,2019,8.0,460,100.1
+margherita,2020,7.99,265,100.0
+margherita,2021,8.5,405,106.4
+margherita,2022,9.5,748,118.9
+margherita,2023,10.2,1153,127.7
+margherita,2024,10.95,1303,137.0
+margherita,2025,11.5,1713,143.9
+pad thai,2019,8.93,134,93.9
+pad thai,2020,9.5,79,100.0
+pad thai,2021,8.95,100,94.2
+pad thai,2022,10.5,236,110.5
+pad thai,2023,11.0,314,115.8
+pad thai,2024,11.5,394,121.1
+pad thai,2025,11.95,452,125.8
+sausage roll,2019,4.0,121,94.1
+sausage roll,2020,4.25,108,100.0
+sausage roll,2021,4.0,189,94.1
+sausage roll,2022,5.0,298,117.6
+sausage roll,2023,5.5,349,129.4
+sausage roll,2024,4.9,369,115.3
+sausage roll,2025,6.0,463,141.2
