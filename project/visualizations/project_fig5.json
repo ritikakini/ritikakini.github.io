@@ -1,0 +1,176 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "config": {
+    "font": "Source Sans 3, Segoe UI, Helvetica, Arial, sans-serif",
+    "view": {
+      "stroke": null
+    },
+    "background": null,
+    "title": {
+      "anchor": "start",
+      "color": "#1b2430",
+      "subtitleColor": "#5b6573",
+      "fontSize": 18,
+      "fontWeight": 600,
+      "subtitleFontSize": 13.5,
+      "subtitlePadding": 6,
+      "offset": 14
+    },
+    "axis": {
+      "labelColor": "#5b6573",
+      "titleColor": "#5b6573",
+      "gridColor": "#e1e3dc",
+      "domainColor": "#e1e3dc",
+      "tickColor": "#e1e3dc",
+      "labelFontSize": 12.5,
+      "titleFontSize": 12.5,
+      "titleFontWeight": "normal"
+    },
+    "legend": {
+      "labelColor": "#1b2430",
+      "titleColor": "#5b6573",
+      "labelFontSize": 13,
+      "titleFontSize": 12.5,
+      "titleFontWeight": "normal",
+      "symbolSize": 140,
+      "labelLimit": 400,
+      "columnPadding": 18
+    },
+    "text": {
+      "font": "Source Sans 3, Segoe UI, Helvetica, Arial, sans-serif",
+      "color": "#1b2430"
+    }
+  },
+  "title": {
+    "text": "What predicts a rural hospital closing?",
+    "subtitle": [
+      "Strongest signal: critical Access Hospital. A random forest model compared 77 rural hospitals that closed",
+      "with 1568 that stayed open, using data from 2\u20134 years before closure.",
+      "Accuracy (cross-validated AUC): 0.85, where 0.5 is guessing and 1 is perfect.",
+      "Bar length = how much accuracy drops when that factor is scrambled. Hover over a bar for what it measures."
+    ]
+  },
+  "data": {
+    "url": "data/web/fig5_model.json"
+  },
+  "width": "container",
+  "height": {
+    "step": 30
+  },
+  "autosize": {
+    "type": "fit-x",
+    "contains": "padding"
+  },
+  "padding": {
+    "left": 40,
+    "right": 30,
+    "top": 5,
+    "bottom": 5
+  },
+  "encoding": {
+    "y": {
+      "field": "factor",
+      "type": "nominal",
+      "sort": [
+        "Critical Access Hospital",
+        "Total margin",
+        "Miles to the next hospital",
+        "Change in total margin",
+        "Number of beds",
+        "For-profit ownership",
+        "People served",
+        "Government ownership",
+        "Operating margin"
+      ],
+      "title": null,
+      "axis": {
+        "domain": false,
+        "ticks": false,
+        "labelLimit": 320,
+        "labelFontSize": 12.5
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "height": {
+          "band": 0.7
+        },
+        "cornerRadiusEnd": 2
+      },
+      "encoding": {
+        "x": {
+          "field": "importance",
+          "type": "quantitative",
+          "title": "Importance (drop in AUC \u00d7 100 when scrambled)",
+          "axis": {
+            "domain": false,
+            "ticks": false,
+            "grid": false
+          }
+        },
+        "color": {
+          "field": "direction",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Higher value, more likely to close",
+              "Higher value, less likely to close"
+            ],
+            "range": [
+              "#8b1a1a",
+              "#1f7a72"
+            ]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "columnPadding": 45
+          }
+        },
+        "tooltip": [
+          {
+            "field": "factor",
+            "title": "Factor"
+          },
+          {
+            "field": "meaning",
+            "title": "What it measures"
+          },
+          {
+            "field": "importance",
+            "title": "Importance",
+            "format": ".1f"
+          },
+          {
+            "field": "direction",
+            "title": "Effect"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 5,
+        "fontSize": 12,
+        "color": "#5b6573"
+      },
+      "encoding": {
+        "x": {
+          "field": "importance",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "importance",
+          "type": "quantitative",
+          "format": ".1f"
+        }
+      }
+    }
+  ]
+}
