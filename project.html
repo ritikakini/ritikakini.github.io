@@ -80,8 +80,21 @@
         <!-- Your own commentary on Figure 4 -->
         <p>[What Figure 4 shows]</p>
 
+        <figure>
+            <div id="fig5" class="vega-chart"></div>
+            <figcaption>
+                Figure 5. Machine learning: factors that best distinguish rural hospitals that closed from those that stayed open,
+                ranked by permutation importance in a random forest classifier (5-fold cross-validation). Colour shows the direction
+                of each factor's effect in a logistic regression. Sources: CMS Hospital Provider Cost Report; CMS Provider of
+                Services file; UNC Sheps Center; 2020 Census. Data: <a href="project/data/fig5_model.json">JSON</a>.
+            </figcaption>
+        </figure>
+
+        <!-- Your own commentary on Figure 5 -->
+        <p>[What Figure 5 shows]</p>
+
         <!-- Empty figures show a "Chart coming soon" box until a chart is added -->
-        <figure id="fig5"></figure>
+        <figure id="fig6"></figure>
 
         <h2>Data</h2>
         <!-- Your own writing: sources, how you accessed them, automation and replication -->
@@ -90,9 +103,6 @@
         <h2>Tools</h2>
         <!-- Your own writing: cleaning and analysis approach, challenges, how you solved them -->
         <p>[Your tools section]</p>
-
-        <figure id="fig6"></figure>
-        <figure id="fig7"></figure>
 
         <h2>Conclusions</h2>
         <!-- Your own writing -->
@@ -122,6 +132,7 @@
     embed('#fig2', "project_fig3.json");   // closures per year
     embed('#fig3', "project_fig2.json");   // distance before and after closure
     embed('#fig4', "project_fig4.json");   // finances before closure
+    embed('#fig5', "project_fig5.json");   // machine learning: what predicts closure
 </script>
 </body>
 </html>
