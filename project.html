@@ -45,10 +45,9 @@
         <figure>
             <div id="fig2" class="vega-chart"></div>
             <figcaption>
-                Figure 2. Straight-line distance from each census tract's population centre to the nearest hospital,
-                for tracts whose nearest hospital later closed (method as in GAO-21-93).
-                Sources: UNC Sheps Center; CMS; Census Geocoder; 2020 Census.
-                Data: <a href="project/data/fig2_distance.json">JSON</a>.
+                Figure 2. Rural hospital closures per year (matched to CMS records), split by whether any services remained afterwards. 2021 excluded.
+                Source: UNC Sheps Center, Rural Hospital Closures 2005–Current.
+                Data: <a href="project/data/fig3_closures.json">JSON</a>.
             </figcaption>
         </figure>
 
@@ -58,9 +57,10 @@
         <figure>
             <div id="fig3" class="vega-chart"></div>
             <figcaption>
-                Figure 3. Rural hospital closures per year (matched to CMS records), split by whether any services remained afterwards. 2021 excluded.
-                Source: UNC Sheps Center, Rural Hospital Closures 2005–Current.
-                Data: <a href="project/data/fig3_closures.json">JSON</a>.
+                Figure 3. Straight-line distance from each census tract's population centre to the nearest hospital,
+                for tracts whose nearest hospital later closed (method as in GAO-21-93).
+                Sources: UNC Sheps Center; CMS; Census Geocoder; 2020 Census.
+                Data: <a href="project/data/fig2_distance.json">JSON</a>.
             </figcaption>
         </figure>
 
@@ -107,8 +107,7 @@
             .catch(error => console.error("Could not draw " + file, error));
     }
     embed('#fig1', "project_fig1.json");
-    embed('#fig2', "project_fig2.json");
-    embed('#fig3', "project_fig3.json");
+    embed('#fig2', "project_fig3.json");   // closures per year
+    embed('#fig3', "project_fig2.json");   // distance before and after closure
 </script>
 </body>
-</html>
