@@ -1,0 +1,209 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "config": {
+    "font": "Source Sans 3, Segoe UI, Helvetica, Arial, sans-serif",
+    "view": {
+      "stroke": null
+    },
+    "background": null,
+    "title": {
+      "anchor": "start",
+      "color": "#1b2430",
+      "subtitleColor": "#5b6573",
+      "fontSize": 18,
+      "fontWeight": 600,
+      "subtitleFontSize": 13.5,
+      "subtitlePadding": 6,
+      "offset": 14
+    },
+    "axis": {
+      "labelColor": "#5b6573",
+      "titleColor": "#5b6573",
+      "gridColor": "#e1e3dc",
+      "domainColor": "#e1e3dc",
+      "tickColor": "#e1e3dc",
+      "labelFontSize": 12.5,
+      "titleFontSize": 12.5,
+      "titleFontWeight": "normal"
+    },
+    "legend": {
+      "labelColor": "#1b2430",
+      "titleColor": "#5b6573",
+      "labelFontSize": 13,
+      "titleFontSize": 12.5,
+      "titleFontWeight": "normal",
+      "symbolSize": 140,
+      "labelLimit": 400,
+      "columnPadding": 18
+    },
+    "text": {
+      "font": "Source Sans 3, Segoe UI, Helvetica, Arial, sans-serif",
+      "color": "#1b2430"
+    }
+  },
+  "title": {
+    "text": "Rural hospitals were losing money for years before they closed",
+    "subtitle": [
+      "Median total margin in the five years before closing fell to -12% in the final year,",
+      "compared with +3.4% for rural hospitals that stayed open.",
+      "Total margin = all income minus all costs, as a share of income. Below zero means spending more than they took in."
+    ]
+  },
+  "data": {
+    "url": "data/web/fig4_finances.json"
+  },
+  "width": "container",
+  "height": 300,
+  "layer": [
+    {
+      "mark": {
+        "type": "rule",
+        "color": "#9aa5a3",
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "y": {
+          "datum": 0
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "rule",
+        "color": "#1f7a72",
+        "strokeWidth": 2,
+        "strokeDash": [
+          6,
+          4
+        ]
+      },
+      "encoding": {
+        "y": {
+          "datum": 3.4
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "bottom",
+        "dy": -5,
+        "x": 2,
+        "color": "#1f7a72",
+        "fontSize": 12.5,
+        "fontWeight": 600,
+        "text": "Rural hospitals that stayed open: +3.4%"
+      },
+      "encoding": {
+        "y": {
+          "datum": 3.4
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "line",
+        "color": "#8b1a1a",
+        "strokeWidth": 3,
+        "point": {
+          "filled": true,
+          "size": 80,
+          "color": "#8b1a1a"
+        }
+      },
+      "encoding": {
+        "x": {
+          "field": "label",
+          "type": "ordinal",
+          "sort": [
+            "5 years before",
+            "4 years before",
+            "3 years before",
+            "2 years before",
+            "1 year before"
+          ],
+          "title": null,
+          "axis": {
+            "labelAngle": 0,
+            "domain": false,
+            "ticks": false,
+            "labelPadding": 10
+          }
+        },
+        "y": {
+          "field": "median",
+          "type": "quantitative",
+          "title": "Median total margin",
+          "scale": {
+            "domain": [
+              -14,
+              6.4
+            ]
+          },
+          "axis": {
+            "domain": false,
+            "ticks": false,
+            "labelExpr": "datum.value + '%'"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "label",
+            "title": "When"
+          },
+          {
+            "field": "median",
+            "title": "Median total margin (%)"
+          },
+          {
+            "field": "hospitals",
+            "title": "Hospitals with data"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "dy": -14,
+        "fontSize": 12.5,
+        "fontWeight": 600,
+        "color": "#8b1a1a"
+      },
+      "transform": [
+        {
+          "calculate": "format(datum.median, '.0f') + '%'",
+          "as": "median_label"
+        }
+      ],
+      "encoding": {
+        "x": {
+          "field": "label",
+          "type": "ordinal",
+          "sort": [
+            "5 years before",
+            "4 years before",
+            "3 years before",
+            "2 years before",
+            "1 year before"
+          ],
+          "title": null,
+          "axis": {
+            "labelAngle": 0,
+            "domain": false,
+            "ticks": false,
+            "labelPadding": 10
+          }
+        },
+        "y": {
+          "field": "median",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "median_label"
+        }
+      }
+    }
+  ]
+}
