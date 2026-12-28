@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style_project.css">
     <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
     <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.3"></script>
     <script src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0"></script>
@@ -34,9 +34,9 @@
             <figcaption>
                 Figure 1. Hospital coverage by state, with rural hospital closures since 2005: use the menu and slider below the map.
                 Rural = USDA nonmetro county. Sources: CMS Provider of Services file; USDA Rural-Urban Continuum
-                Codes 2023; 2020 Census. Data: <a href="data/web/fig1_states.csv">states (CSV)</a>,
-                <a href="data/web/fig1_hospitals.csv">open hospitals (CSV)</a>,
-                <a href="data/web/fig1_closures.csv">closures (CSV)</a>. Closures: UNC Sheps Center.
+                Codes 2023; 2020 Census. Data: <a href="project/data/fig1_states.csv">states (CSV)</a>,
+                <a href="project/data/fig1_hospitals.csv">open hospitals (CSV)</a>,
+                <a href="project/data/fig1_closures.csv">closures (CSV)</a>. Closures: UNC Sheps Center.
             </figcaption>
         </figure>
 
@@ -49,7 +49,7 @@
                 Figure 2. Straight-line distance from each census tract's population centre to the nearest hospital,
                 for tracts whose nearest hospital later closed (method as in GAO-21-93).
                 Sources: UNC Sheps Center; CMS; Census Geocoder; 2020 Census.
-                Data: <a href="data/web/fig2_distance.json">JSON</a>.
+                Data: <a href="project/data/fig2_distance.json">JSON</a>.
             </figcaption>
         </figure>
 
@@ -61,7 +61,7 @@
             <figcaption>
                 Figure 3. Rural hospital closures per year (matched to CMS records), split by whether any services remained afterwards. 2021 excluded.
                 Source: UNC Sheps Center, Rural Hospital Closures 2005–Current.
-                Data: <a href="data/web/fig3_closures.json">JSON</a>.
+                Data: <a href="project/data/fig3_closures.json">JSON</a>.
             </figcaption>
         </figure>
 
@@ -94,11 +94,22 @@
 
 <script>
     // ---------- Charts ----------
-    // Chart files are made by rural_hospitals.ipynb (section 12) and kept in visualizations/.
+    // Chart files live in project/visualizations/ and their data in project/data/.
+    // The chart files refer to their data as "data/web/...", so that path is
+    // corrected here before each chart is drawn.
     const options = { actions: false, renderer: "svg" };
-    vegaEmbed('#fig1', "visualizations/project_fig1.json", options);
-    vegaEmbed('#fig2', "visualizations/project_fig2.json", options);
-    vegaEmbed('#fig3', "visualizations/project_fig3.json", options);
+    function embed(id, file) {
+        fetch("project/visualizations/" + file)
+            .then(response => response.json())
+            .then(spec => {
+                const fixed = JSON.parse(JSON.stringify(spec).replaceAll('"data/web/', '"project/data/'));
+                return vegaEmbed(id, fixed, options);
+            })
+            .catch(error => console.error("Could not draw " + file, error));
+    }
+    embed('#fig1', "project_fig1.json");
+    embed('#fig2', "project_fig2.json");
+    embed('#fig3', "project_fig3.json");
 </script>
 </body>
 </html>
