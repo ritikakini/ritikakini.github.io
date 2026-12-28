@@ -77,14 +77,6 @@
         "step": 1,
         "name": "Rural hospital closures up to "
       }
-    },
-    {
-      "name": "showHospitals",
-      "value": false,
-      "bind": {
-        "input": "checkbox",
-        "name": "Show open hospitals "
-      }
     }
   ],
   "layer": [
@@ -243,45 +235,6 @@
             "field": "people_in_counties_no_hospital",
             "title": "People in rural counties with no hospital",
             "format": ","
-          }
-        ]
-      }
-    },
-    {
-      "data": {
-        "url": "data/web/fig1_hospitals.csv"
-      },
-      "mark": {
-        "type": "circle",
-        "size": 9,
-        "color": "#c27c2c",
-        "stroke": "#ffffff",
-        "strokeWidth": 0.3
-      },
-      "encoding": {
-        "longitude": {
-          "field": "lon",
-          "type": "quantitative"
-        },
-        "latitude": {
-          "field": "lat",
-          "type": "quantitative"
-        },
-        "opacity": {
-          "condition": {
-            "test": "showHospitals",
-            "value": 0.9
-          },
-          "value": 0
-        },
-        "tooltip": [
-          {
-            "field": "hospital",
-            "title": "Hospital"
-          },
-          {
-            "field": "state",
-            "title": "State"
           }
         ]
       }
