@@ -67,8 +67,20 @@
         <!-- Your own commentary on Figure 3 -->
         <p>[What Figure 3 shows]</p>
 
+        <figure>
+            <div id="fig4" class="vega-chart"></div>
+            <figcaption>
+                Figure 4. Median total margin of rural hospitals in each of the five years before they closed (closures matched to CMS
+                records with cost-report data), compared with all rural hospitals that stayed open.
+                Sources: CMS Hospital Provider Cost Report; UNC Sheps Center.
+                Data: <a href="project/data/fig4_finances.json">JSON</a>.
+            </figcaption>
+        </figure>
+
+        <!-- Your own commentary on Figure 4 -->
+        <p>[What Figure 4 shows]</p>
+
         <!-- Empty figures show a "Chart coming soon" box until a chart is added -->
-        <figure id="fig4"></figure>
         <figure id="fig5"></figure>
 
         <h2>Data</h2>
@@ -109,5 +121,7 @@
     embed('#fig1', "project_fig1.json");
     embed('#fig2', "project_fig3.json");   // closures per year
     embed('#fig3', "project_fig2.json");   // distance before and after closure
+    embed('#fig4', "project_fig4.json");   // finances before closure
 </script>
 </body>
+</html>
