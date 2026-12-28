@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ritika Kini | Rural Hospitals in the United States</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.3"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0"></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="site-name" href="./">Ritika Kini</a>
+        <nav class="site-nav" aria-label="Site">
+            <a href="./">Home</a>
+            <a href="portfoliotasks.html">Portfolio</a>
+            <a href="project.html" aria-current="page">Project</a>
+        </nav>
+    </header>
+
+    <main class="project">
+        <h1>Rural Hospitals in the United States: Closures and Access</h1>
+
+        <h2>Aims</h2>
+        <!-- Your own writing: the question your project asks -->
+        <p>[Your aims]</p>
+
+        <figure>
+            <div id="fig1" class="vega-chart"></div>
+            <figcaption>
+                Figure 1. Hospital coverage by state, with rural hospital closures since 2005: use the menu and slider below the map.
+                Rural = USDA nonmetro county. Sources: CMS Provider of Services file; USDA Rural-Urban Continuum
+                Codes 2023; 2020 Census. Data: <a href="data/web/fig1_states.csv">states (CSV)</a>,
+                <a href="data/web/fig1_hospitals.csv">open hospitals (CSV)</a>,
+                <a href="data/web/fig1_closures.csv">closures (CSV)</a>. Closures: UNC Sheps Center.
+            </figcaption>
+        </figure>
+
+        <!-- Your own commentary on Figure 1 -->
+        <p>[What Figure 1 shows]</p>
+
+        <figure>
+            <div id="fig2" class="vega-chart"></div>
+            <figcaption>
+                Figure 2. Straight-line distance from each census tract's population centre to the nearest hospital,
+                for tracts whose nearest hospital later closed (method as in GAO-21-93).
+                Sources: UNC Sheps Center; CMS; Census Geocoder; 2020 Census.
+                Data: <a href="data/web/fig2_distance.json">JSON</a>.
+            </figcaption>
+        </figure>
+
+        <!-- Your own commentary on Figure 2 -->
+        <p>[What Figure 2 shows]</p>
+
+        <figure>
+            <div id="fig3" class="vega-chart"></div>
+            <figcaption>
+                Figure 3. Rural hospital closures per year (matched to CMS records), split by whether any services remained afterwards. 2021 excluded.
+                Source: UNC Sheps Center, Rural Hospital Closures 2005–Current.
+                Data: <a href="data/web/fig3_closures.json">JSON</a>.
+            </figcaption>
+        </figure>
+
+        <!-- Your own commentary on Figure 3 -->
+        <p>[What Figure 3 shows]</p>
+
+        <!-- Empty figures show a "Chart coming soon" box until a chart is added -->
+        <figure id="fig4"></figure>
+        <figure id="fig5"></figure>
+
+        <h2>Data</h2>
+        <!-- Your own writing: sources, how you accessed them, automation and replication -->
+        <p>[Your data section]</p>
+
+        <h2>Tools</h2>
+        <!-- Your own writing: cleaning and analysis approach, challenges, how you solved them -->
+        <p>[Your tools section]</p>
+
+        <figure id="fig6"></figure>
+        <figure id="fig7"></figure>
+
+        <h2>Conclusions</h2>
+        <!-- Your own writing -->
+        <p>[Your conclusions]</p>
+
+        <p class="chart-note">Code and data: <a href="https://github.com/ritikakini/ritikakini.github.io">github.com/ritikakini/ritikakini.github.io</a></p>
+
+        <footer>© Ritika Kini</footer>
+    </main>
+
+<script>
+    // ---------- Charts ----------
+    // Chart files are made by rural_hospitals.ipynb (section 12) and kept in visualizations/.
+    const options = { actions: false, renderer: "svg" };
+    vegaEmbed('#fig1', "visualizations/project_fig1.json", options);
+    vegaEmbed('#fig2', "visualizations/project_fig2.json", options);
+    vegaEmbed('#fig3', "visualizations/project_fig3.json", options);
+</script>
+</body>
+</html>
