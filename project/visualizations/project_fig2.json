@@ -1,0 +1,287 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "config": {
+    "font": "Source Sans 3, Segoe UI, Helvetica, Arial, sans-serif",
+    "view": {
+      "stroke": null
+    },
+    "background": null,
+    "title": {
+      "anchor": "start",
+      "color": "#1b2430",
+      "subtitleColor": "#5b6573",
+      "fontSize": 18,
+      "fontWeight": 600,
+      "subtitleFontSize": 13.5,
+      "subtitlePadding": 6,
+      "offset": 14
+    },
+    "axis": {
+      "labelColor": "#5b6573",
+      "titleColor": "#5b6573",
+      "gridColor": "#e1e3dc",
+      "domainColor": "#e1e3dc",
+      "tickColor": "#e1e3dc",
+      "labelFontSize": 12.5,
+      "titleFontSize": 12.5,
+      "titleFontWeight": "normal"
+    },
+    "legend": {
+      "labelColor": "#1b2430",
+      "titleColor": "#5b6573",
+      "labelFontSize": 13,
+      "titleFontSize": 12.5,
+      "titleFontWeight": "normal",
+      "symbolSize": 140,
+      "labelLimit": 400,
+      "columnPadding": 18
+    },
+    "text": {
+      "font": "Source Sans 3, Segoe UI, Helvetica, Arial, sans-serif",
+      "color": "#1b2430"
+    }
+  },
+  "title": {
+    "text": "Distance to the nearest hospital rose from 7.1 to 14.6 miles",
+    "subtitle": [
+      "Typical straight-line distance for the 4.2 million residents whose nearest hospital later closed, before closure and today.",
+      "Population-weighted medians. The 10 states with the longest distances today (at least 10,000 affected residents)."
+    ]
+  },
+  "width": "container",
+  "height": {
+    "step": 22
+  },
+  "autosize": {
+    "type": "fit-x",
+    "contains": "padding"
+  },
+  "padding": {
+    "left": 14,
+    "right": 10,
+    "top": 5,
+    "bottom": 5
+  },
+  "data": {
+    "url": "data/web/fig2_distance.json"
+  },
+  "transform": [
+    {
+      "calculate": "datum.order == 0 ? -1000 : datum.order == 0.5 ? -999 : -datum.after",
+      "as": "sortkey"
+    }
+  ],
+  "encoding": {
+    "y": {
+      "field": "state",
+      "type": "nominal",
+      "title": null,
+      "sort": {
+        "field": "sortkey",
+        "order": "ascending"
+      },
+      "axis": {
+        "domain": false,
+        "ticks": false,
+        "labelFontSize": 12.5,
+        "labelPadding": 8,
+        "labelLimit": 200,
+        "labelFontWeight": {
+          "condition": {
+            "test": "datum.value == 'All closures'",
+            "value": 700
+          },
+          "value": 400
+        }
+      }
+    }
+  },
+  "layer": [
+    {
+      "transform": [
+        {
+          "filter": "datum.order == 0.5"
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "color": "#9aa5a3",
+        "strokeWidth": 1
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "isValid(datum.before)"
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 2.5
+      },
+      "encoding": {
+        "x": {
+          "field": "before",
+          "type": "quantitative",
+          "title": "Miles to the nearest hospital",
+          "axis": {
+            "domain": false,
+            "ticks": false,
+            "grid": false,
+            "orient": "top"
+          }
+        },
+        "x2": {
+          "field": "after"
+        },
+        "color": {
+          "condition": {
+            "test": "datum.state == 'All closures'",
+            "value": "#d99191"
+          },
+          "value": "#cfe3e0"
+        },
+        "tooltip": [
+          {
+            "field": "state",
+            "title": "State"
+          },
+          {
+            "field": "before",
+            "title": "Before closure (miles)"
+          },
+          {
+            "field": "after",
+            "title": "Today (miles)"
+          },
+          {
+            "field": "closures",
+            "title": "Closures"
+          },
+          {
+            "field": "residents",
+            "title": "Residents affected",
+            "format": ","
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "isValid(datum.before)"
+        },
+        {
+          "fold": [
+            "before",
+            "after"
+          ],
+          "as": [
+            "when",
+            "miles"
+          ]
+        },
+        {
+          "calculate": "datum.when == 'before' ? 'Before closure' : 'Today'",
+          "as": "When"
+        }
+      ],
+      "mark": {
+        "type": "circle",
+        "size": 95,
+        "opacity": 1,
+        "stroke": "#ffffff",
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "miles",
+          "type": "quantitative"
+        },
+        "color": {
+          "condition": [
+            {
+              "test": "datum.state == 'All closures' && datum.When == 'Before closure'",
+              "value": "#d99191"
+            },
+            {
+              "test": "datum.state == 'All closures' && datum.When == 'Today'",
+              "value": "#8b1a1a"
+            }
+          ],
+          "field": "When",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Before closure",
+              "Today"
+            ],
+            "range": [
+              "#8fcdc5",
+              "#0d4743"
+            ]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "state",
+            "title": "State"
+          },
+          {
+            "field": "before",
+            "title": "Before closure (miles)"
+          },
+          {
+            "field": "after",
+            "title": "Today (miles)"
+          },
+          {
+            "field": "closures",
+            "title": "Closures"
+          },
+          {
+            "field": "residents",
+            "title": "Residents affected",
+            "format": ","
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "isValid(datum.before)"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 10,
+        "fontSize": 12
+      },
+      "encoding": {
+        "x": {
+          "field": "after",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "after",
+          "type": "quantitative",
+          "format": ".1f"
+        },
+        "color": {
+          "condition": {
+            "test": "datum.state == 'All closures'",
+            "value": "#8b1a1a"
+          },
+          "value": "#0d4743"
+        }
+      }
+    }
+  ]
+}

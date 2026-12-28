@@ -1,0 +1,166 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "config": {
+    "font": "Source Sans 3, Segoe UI, Helvetica, Arial, sans-serif",
+    "view": {
+      "stroke": null
+    },
+    "background": null,
+    "title": {
+      "anchor": "start",
+      "color": "#1b2430",
+      "subtitleColor": "#5b6573",
+      "fontSize": 18,
+      "fontWeight": 600,
+      "subtitleFontSize": 13.5,
+      "subtitlePadding": 6,
+      "offset": 14
+    },
+    "axis": {
+      "labelColor": "#5b6573",
+      "titleColor": "#5b6573",
+      "gridColor": "#e1e3dc",
+      "domainColor": "#e1e3dc",
+      "tickColor": "#e1e3dc",
+      "labelFontSize": 12.5,
+      "titleFontSize": 12.5,
+      "titleFontWeight": "normal"
+    },
+    "legend": {
+      "labelColor": "#1b2430",
+      "titleColor": "#5b6573",
+      "labelFontSize": 13,
+      "titleFontSize": 12.5,
+      "titleFontWeight": "normal",
+      "symbolSize": 140,
+      "labelLimit": 400,
+      "columnPadding": 18
+    },
+    "text": {
+      "font": "Source Sans 3, Segoe UI, Helvetica, Arial, sans-serif",
+      "color": "#1b2430"
+    }
+  },
+  "title": {
+    "text": "Rural hospital closures per year, 2010\u20132025",
+    "subtitle": [
+      "77 of the 138 closures in this period left nothing behind (dark red).",
+      "2021 is excluded because of the COVID-19 pandemic."
+    ]
+  },
+  "data": {
+    "url": "data/web/fig3_closures.json"
+  },
+  "width": "container",
+  "height": 300,
+  "encoding": {
+    "x": {
+      "field": "Closure Year",
+      "type": "ordinal",
+      "title": null,
+      "axis": {
+        "labelAngle": 0,
+        "domain": false,
+        "ticks": false
+      }
+    }
+  },
+  "layer": [
+    {
+      "transform": [
+        {
+          "calculate": "datum.outcome == 'Nothing left' ? 0 : 1",
+          "as": "stack_order"
+        }
+      ],
+      "mark": {
+        "type": "bar",
+        "stroke": "#ffffff",
+        "strokeWidth": 0.6
+      },
+      "encoding": {
+        "y": {
+          "aggregate": "count",
+          "type": "quantitative",
+          "title": "Closures",
+          "axis": {
+            "domain": false,
+            "ticks": false,
+            "tickMinStep": 1
+          }
+        },
+        "color": {
+          "field": "outcome",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Nothing left",
+              "Some services kept"
+            ],
+            "range": [
+              "#8b1a1a",
+              "#d5dcdb"
+            ]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "symbolType": "square"
+          }
+        },
+        "order": {
+          "field": "stack_order",
+          "type": "quantitative",
+          "sort": "ascending"
+        },
+        "tooltip": [
+          {
+            "field": "Closure Year",
+            "title": "Year"
+          },
+          {
+            "field": "outcome",
+            "title": "Outcome"
+          },
+          {
+            "aggregate": "count",
+            "title": "Closures"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "aggregate": [
+            {
+              "op": "count",
+              "as": "total"
+            }
+          ],
+          "groupby": [
+            "Closure Year"
+          ]
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "dy": -7,
+        "fontSize": 12.5,
+        "fontWeight": 600,
+        "color": "#1b2430"
+      },
+      "encoding": {
+        "y": {
+          "field": "total",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "total",
+          "type": "quantitative"
+        }
+      }
+    }
+  ]
+}
