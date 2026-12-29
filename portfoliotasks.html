@@ -139,16 +139,35 @@
 
         <section class="week" id="week9">
             <p class="week-number">Week 9</p>
-            <h2>Task title</h2>
-            <p>Describe this week’s task and what the chart shows.</p>
-            <figure id="chart9"></figure>
+            <h2>Two Interactive Charts</h2>
+            <p>Two charts from my project on rural hospitals in the United States, each with interactive controls below the chart.</p>
+
+            <h3>Hospital coverage and rural hospital closures by state (drop-down menu and slider)</h3>
+            <figure id="chart9a"></figure>
+            <!-- Your own comment on this chart -->
+            <p>[Your comment]</p>
+
+            <h3>How far people live from a hospital (slider and drop-down menu)</h3>
+            <figure id="chart9b"></figure>
+            <!-- Your own comment on this chart -->
+            <p>[Your comment]</p>
         </section>
 
         <section class="week" id="week10">
             <p class="week-number">Week 10</p>
-            <h2>Task title</h2>
-            <p>Describe this week’s task and what the chart shows.</p>
-            <figure id="chart10"></figure>
+            <h2>Advanced Analysis and Machine Learning</h2>
+
+            <h3>Advanced analytics chart: histogram of distances to the nearest hospital</h3>
+            <figure id="chart10a"></figure>
+
+            <h3>Machine learning: what predicts a rural hospital closing?</h3>
+            <!-- Your own hypothesis (25 words or fewer) -->
+            <p><strong>Hypothesis:</strong> [Your hypothesis]</p>
+            <figure id="chart10b"></figure>
+            <!-- Your own comment on what you found (25 words or fewer) -->
+            <p><strong>What I found:</strong> [Your comment]</p>
+            <!-- Replace the link below with your Google Colab notebook link (sharing: anyone with the link can view) -->
+            <p><a href="[your Colab link]">Google Colab notebook (random forest classifier, scikit-learn)</a></p>
         </section>
 
         <section class="week" id="week11">
@@ -221,6 +240,27 @@
     let week8_spec2 = "visualizations/week8_line.json";
     vegaEmbed('#chart8b', week8_spec2);
     
+
+    // Weeks 9 and 10: charts from my project (files in project/visualizations/, data in project/data/).
+    // The project chart files refer to their data as "data/web/...", so that path is corrected here,
+    // and the font is switched to match this page.
+    function embedProject(id, file) {
+        fetch("project/visualizations/" + file)
+            .then(response => response.json())
+            .then(spec => {
+                const fixed = JSON.parse(JSON.stringify(spec).replaceAll('"data/web/', '"project/data/'));
+                return vegaEmbed(id, fixed, { actions: false, config: { font: "IBM Plex Sans, sans-serif" } });
+            })
+            .catch(error => console.error("Could not draw " + file, error));
+    }
+
+    // Week 9
+    embedProject('#chart9a', "project_fig1.json");          // map: coverage and closures
+    embedProject('#chart9b', "project_fig_beyond.json");    // histogram: distance to a hospital
+
+    // Week 10
+    embedProject('#chart10a', "project_fig_beyond.json");   // advanced analytics: histogram
+    embedProject('#chart10b', "project_fig5.json");         // machine learning: random forest
 
     // Highlight the week you're currently reading in the sidebar
     const links = document.querySelectorAll(".week-nav a");
