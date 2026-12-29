@@ -1,0 +1,414 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "config": {
+    "font": "Source Sans 3, Segoe UI, Helvetica, Arial, sans-serif",
+    "view": {
+      "stroke": null
+    },
+    "background": null,
+    "title": {
+      "anchor": "start",
+      "color": "#1b2430",
+      "subtitleColor": "#5b6573",
+      "fontSize": 18,
+      "fontWeight": 600,
+      "subtitleFontSize": 13.5,
+      "subtitlePadding": 6,
+      "offset": 14
+    },
+    "axis": {
+      "labelColor": "#5b6573",
+      "titleColor": "#5b6573",
+      "gridColor": "#e1e3dc",
+      "domainColor": "#e1e3dc",
+      "tickColor": "#e1e3dc",
+      "labelFontSize": 12.5,
+      "titleFontSize": 12.5,
+      "titleFontWeight": "normal"
+    },
+    "legend": {
+      "labelColor": "#1b2430",
+      "titleColor": "#5b6573",
+      "labelFontSize": 13,
+      "titleFontSize": 12.5,
+      "titleFontWeight": "normal",
+      "symbolSize": 140,
+      "labelLimit": 400,
+      "columnPadding": 18
+    },
+    "text": {
+      "font": "Source Sans 3, Segoe UI, Helvetica, Arial, sans-serif",
+      "color": "#1b2430"
+    }
+  },
+  "title": {
+    "text": "Distance to the nearest hospital of any size",
+    "offset": 12,
+    "subtitle": "Residents by straight-line distance. Bars beyond the distance you choose below are light teal. Both charts use the same scale."
+  },
+  "data": {
+    "url": "data/fig_beyond.json"
+  },
+  "width": "container",
+  "height": 260,
+  "autosize": {
+    "type": "fit-x",
+    "contains": "padding"
+  },
+  "padding": {
+    "left": 10,
+    "right": 10,
+    "top": 5,
+    "bottom": 5
+  },
+  "params": [
+    {
+      "name": "miles",
+      "value": 20,
+      "bind": {
+        "input": "range",
+        "min": 5,
+        "max": 50,
+        "step": 5,
+        "name": "Highlight people living more than this many miles away: "
+      }
+    },
+    {
+      "name": "group",
+      "value": "Rural residents",
+      "bind": {
+        "input": "select",
+        "options": [
+          "Rural residents",
+          "Urban residents",
+          "All residents"
+        ],
+        "name": "Residents: "
+      }
+    },
+    {
+      "name": "place",
+      "value": "United States",
+      "bind": {
+        "input": "select",
+        "options": [
+          "United States",
+          "AK",
+          "AL",
+          "AR",
+          "AZ",
+          "CA",
+          "CO",
+          "DC",
+          "DE",
+          "FL",
+          "GA",
+          "HI",
+          "IA",
+          "ID",
+          "IL",
+          "IN",
+          "KS",
+          "KY",
+          "LA",
+          "MA",
+          "MD",
+          "ME",
+          "MI",
+          "MN",
+          "MO",
+          "MS",
+          "MT",
+          "NC",
+          "ND",
+          "NE",
+          "NH",
+          "NJ",
+          "NM",
+          "NV",
+          "NY",
+          "OH",
+          "OK",
+          "OR",
+          "PA",
+          "RI",
+          "SC",
+          "SD",
+          "TN",
+          "TX",
+          "UT",
+          "VA",
+          "VT",
+          "WA",
+          "WI",
+          "WV",
+          "WY"
+        ],
+        "name": "Place: "
+      }
+    }
+  ],
+  "transform": [
+    {
+      "filter": "place == 'United States' || datum.state == place"
+    },
+    {
+      "filter": "group == 'All residents' || (group == 'Rural residents' ? datum.area == 'Rural' : datum.area == 'Urban')"
+    },
+    {
+      "calculate": "min(floor(datum.miles_bin / 5) * 5, 50)",
+      "as": "band"
+    }
+  ],
+  "layer": [
+    {
+      "transform": [
+        {
+          "filter": "datum.target == 'Nearest hospital of any size'"
+        },
+        {
+          "aggregate": [
+            {
+              "op": "sum",
+              "field": "pop",
+              "as": "pop"
+            }
+          ],
+          "groupby": [
+            "band"
+          ]
+        },
+        {
+          "joinaggregate": [
+            {
+              "op": "sum",
+              "field": "pop",
+              "as": "group_total"
+            }
+          ],
+          "groupby": []
+        },
+        {
+          "calculate": "datum.pop / datum.group_total * 100",
+          "as": "share"
+        },
+        {
+          "calculate": "datum.band == 50 ? '50+' : datum.band + '\u2013' + (datum.band + 5)",
+          "as": "band_label"
+        },
+        {
+          "calculate": "datum.band >= miles ? 'Beyond the distance' : 'Within the distance'",
+          "as": "status"
+        }
+      ],
+      "mark": {
+        "type": "bar",
+        "cornerRadiusEnd": 2,
+        "width": {
+          "band": 0.8
+        }
+      },
+      "encoding": {
+        "x": {
+          "field": "band_label",
+          "type": "ordinal",
+          "sort": [
+            "0\u20135",
+            "5\u201310",
+            "10\u201315",
+            "15\u201320",
+            "20\u201325",
+            "25\u201330",
+            "30\u201335",
+            "35\u201340",
+            "40\u201345",
+            "45\u201350",
+            "50+"
+          ],
+          "scale": {
+            "domain": [
+              "0\u20135",
+              "5\u201310",
+              "10\u201315",
+              "15\u201320",
+              "20\u201325",
+              "25\u201330",
+              "30\u201335",
+              "35\u201340",
+              "40\u201345",
+              "45\u201350",
+              "50+"
+            ]
+          },
+          "title": "Miles",
+          "axis": {
+            "labelAngle": 0,
+            "labelFontSize": 12,
+            "domain": false,
+            "ticks": false
+          }
+        },
+        "y": {
+          "field": "share",
+          "type": "quantitative",
+          "title": "% of residents",
+          "axis": {
+            "domain": false,
+            "ticks": false
+          }
+        },
+        "color": {
+          "field": "status",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Within the distance",
+              "Beyond the distance"
+            ],
+            "range": [
+              "#4b1f14",
+              "#679594"
+            ]
+          },
+          "legend": {
+            "orient": "bottom",
+            "direction": "horizontal",
+            "symbolType": "square",
+            "columnPadding": 30,
+            "labelLimit": 300
+          }
+        },
+        "tooltip": [
+          {
+            "field": "band_label",
+            "title": "Miles to nearest hospital"
+          },
+          {
+            "field": "share",
+            "title": "% of residents",
+            "format": ".1f"
+          },
+          {
+            "field": "pop",
+            "title": "Residents",
+            "format": ","
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.target == 'Nearest hospital of any size'"
+        },
+        {
+          "calculate": "datum.miles_bin >= miles ? datum.pop : 0",
+          "as": "far_pop"
+        },
+        {
+          "aggregate": [
+            {
+              "op": "sum",
+              "field": "far_pop",
+              "as": "far"
+            },
+            {
+              "op": "sum",
+              "field": "pop",
+              "as": "total"
+            }
+          ]
+        },
+        {
+          "calculate": "format(datum.far / datum.total * 100, '.1f') + '%'",
+          "as": "num"
+        },
+        {
+          "calculate": "'of ' + (group == 'All residents' ? 'people' : lower(group)) + (place == 'United States' ? ' in the US' : ' in ' + place) + '|live more than ' + miles + ' miles from any hospital'",
+          "as": "text"
+        }
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "alphabetic",
+            "x": 0,
+            "y": -50,
+            "fontSize": 24,
+            "fontWeight": 700,
+            "color": "#679594"
+          },
+          "encoding": {
+            "text": {
+              "field": "num"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "alphabetic",
+            "x": 0,
+            "y": -32,
+            "lineBreak": "|",
+            "lineHeight": 15,
+            "fontSize": 12,
+            "color": "#5b6573"
+          },
+          "encoding": {
+            "text": {
+              "field": "text"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "transform": [
+        {
+          "aggregate": [
+            {
+              "op": "sum",
+              "field": "pop",
+              "as": "pop"
+            }
+          ],
+          "groupby": [
+            "target",
+            "band"
+          ]
+        },
+        {
+          "joinaggregate": [
+            {
+              "op": "sum",
+              "field": "pop",
+              "as": "group_total"
+            }
+          ],
+          "groupby": [
+            "target"
+          ]
+        },
+        {
+          "calculate": "datum.pop / datum.group_total * 100",
+          "as": "share"
+        }
+      ],
+      "mark": {
+        "type": "tick",
+        "opacity": 0
+      },
+      "encoding": {
+        "y": {
+          "field": "share",
+          "type": "quantitative"
+        }
+      }
+    }
+  ]
+}
