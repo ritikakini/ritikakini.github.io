@@ -25,102 +25,115 @@
     <main class="project">
         <h1>Rural Hospitals in the United States: Closures and Access</h1>
 
-        <h2>Aims</h2>
-        <!-- Your own writing: the question your project asks -->
-        <p>[Your aims]</p>
+        <section class="text-section" id="aims">
+            <h2>Aims</h2>
+            <!-- Your own writing: the question your project asks -->
+            <p>[Your aims]</p>
+        </section>
 
-        <figure>
-            <div id="fig1" class="vega-chart"></div>
-            <figcaption>
-                Figure 1. Hospital coverage by state, with rural hospital closures since 2005: use the menu and slider below the map.
-                Rural = USDA nonmetro county. Sources: CMS Provider of Services file; USDA Rural-Urban Continuum
-                Codes 2023; 2020 Census. Data: <a href="project/data/fig1_states.csv">states (CSV)</a>,
-                <a href="project/data/fig1_closures.csv">closures (CSV)</a>. Closures: UNC Sheps Center.
-            </figcaption>
-        </figure>
+        <!-- ===== Figure 1 ===== -->
+        <section class="chart-section" id="figure-1">
+            <p class="eyebrow">Figure 1</p>
+            <figure>
+                <div id="fig1" class="vega-chart"></div>
+                <!-- The map's controls appear here: the menu under the left map, the slider under the right map -->
+                <div class="map-controls"><div id="coverage-menu"></div><div id="closures-slider"></div></div>
+                <figcaption>Left: hospital coverage by state (choose the measure with the menu). Right: rural hospital closures since 2005 (use the slider). Rural = USDA nonmetro county. Sources: CMS Provider of Services file; USDA Rural-Urban Continuum Codes 2023; 2020 Census. Data: <a href="project/data/fig1_states.csv">states (CSV)</a>, <a href="project/data/fig1_closures.csv">closures (CSV)</a>. Closures: UNC Sheps Center.</figcaption>
+            </figure>
+            <div class="explain">
+                <h3>What this shows</h3>
+                <!-- Your own explanation of Figure 1 -->
+                <p>[Your explanation]</p>
+            </div>
+        </section>
 
-        <!-- Your own commentary on Figure 1 -->
-        <p>[What Figure 1 shows]</p>
+        <!-- ===== Figure 2 ===== -->
+        <section class="chart-section" id="figure-2">
+            <p class="eyebrow">Figure 2</p>
+            <figure>
+                <div id="fig2" class="vega-chart"></div>
+                <figcaption>Rural hospital closures per year (matched to CMS records), split by whether any services remained afterwards. 2021 excluded. Source: UNC Sheps Center, Rural Hospital Closures 2005–Current. Data: <a href="project/data/fig3_closures.json">JSON</a>.</figcaption>
+            </figure>
+            <div class="explain">
+                <h3>What this shows</h3>
+                <!-- Your own explanation of Figure 2 -->
+                <p>[Your explanation]</p>
+            </div>
+        </section>
 
-        <figure>
-            <div id="fig2" class="vega-chart"></div>
-            <figcaption>
-                Figure 2. Rural hospital closures per year (matched to CMS records), split by whether any services remained afterwards. 2021 excluded.
-                Source: UNC Sheps Center, Rural Hospital Closures 2005–Current.
-                Data: <a href="project/data/fig3_closures.json">JSON</a>.
-            </figcaption>
-        </figure>
+        <!-- ===== Figure 3 ===== -->
+        <section class="chart-section" id="figure-3">
+            <p class="eyebrow">Figure 3</p>
+            <figure>
+                <div id="fig3" class="vega-chart"></div>
+                <figcaption>Straight-line distance from each census tract's population centre to the nearest hospital, for tracts whose nearest hospital later closed (method as in GAO-21-93). Sources: UNC Sheps Center; CMS; Census Geocoder; 2020 Census. Data: <a href="project/data/fig2_distance.json">JSON</a>.</figcaption>
+            </figure>
+            <div class="explain">
+                <h3>What this shows</h3>
+                <!-- Your own explanation of Figure 3 -->
+                <p>[Your explanation]</p>
+            </div>
+        </section>
 
-        <!-- Your own commentary on Figure 2 -->
-        <p>[What Figure 2 shows]</p>
+        <!-- ===== Figure 4 ===== -->
+        <section class="chart-section" id="figure-4">
+            <p class="eyebrow">Figure 4</p>
+            <figure>
+                <div id="fig_beyond" class="vega-chart"></div>
+                <figcaption>Histogram of residents by straight-line distance from their census tract's population centre to the nearest open acute care hospital of any size, or to the nearest hospital with 50 or more beds that is not a Critical Access Hospital (bed count is used as a rough stand-in for the range of services), in 5-mile bands, as a share of the chosen group. Bars beyond the distance chosen with the slider are shown in red. Rural = USDA nonmetro county. Sources: CMS Provider of Services file; Census Geocoder; 2020 Census tract population centres. Data: <a href="project/data/fig_beyond.json">JSON</a>.</figcaption>
+            </figure>
+            <div class="explain">
+                <h3>What this shows</h3>
+                <!-- Your own explanation of Figure 4 -->
+                <p>[Your explanation]</p>
+            </div>
+        </section>
 
-        <figure>
-            <div id="fig3" class="vega-chart"></div>
-            <figcaption>
-                Figure 3. Straight-line distance from each census tract's population centre to the nearest hospital,
-                for tracts whose nearest hospital later closed (method as in GAO-21-93).
-                Sources: UNC Sheps Center; CMS; Census Geocoder; 2020 Census.
-                Data: <a href="project/data/fig2_distance.json">JSON</a>.
-            </figcaption>
-        </figure>
+        <!-- ===== Figure 5 ===== -->
+        <section class="chart-section" id="figure-5">
+            <p class="eyebrow">Figure 5</p>
+            <figure>
+                <div id="fig4" class="vega-chart"></div>
+                <figcaption>Median total margin of rural hospitals in each of the five years before they closed (closures matched to CMS records with cost-report data), compared with all rural hospitals that stayed open. Sources: CMS Hospital Provider Cost Report; UNC Sheps Center. Data: <a href="project/data/fig4_finances.json">JSON</a>.</figcaption>
+            </figure>
+            <div class="explain">
+                <h3>What this shows</h3>
+                <!-- Your own explanation of Figure 5 -->
+                <p>[Your explanation]</p>
+            </div>
+        </section>
 
-        <!-- Your own commentary on Figure 3 -->
-        <p>[What Figure 3 shows]</p>
+        <!-- ===== Figure 6 ===== -->
+        <section class="chart-section" id="figure-6">
+            <p class="eyebrow">Figure 6</p>
+            <figure>
+                <div id="fig5" class="vega-chart"></div>
+                <figcaption>Machine learning: factors that best distinguish rural hospitals that closed from those that stayed open, measured by permutation importance in a random forest classifier (5-fold cross-validation) and shown as each factor's share of the total. Sources: CMS Hospital Provider Cost Report; CMS Provider of Services file; UNC Sheps Center; 2020 Census. Data: <a href="project/data/fig5_model.json">JSON</a>.</figcaption>
+            </figure>
+            <div class="explain">
+                <h3>What this shows</h3>
+                <!-- Your own explanation of Figure 6 -->
+                <p>[Your explanation]</p>
+            </div>
+        </section>
 
-        <figure>
-            <div id="fig_beyond" class="vega-chart"></div>
-            <figcaption>
-                Figure 4. Histogram of residents by straight-line distance from their census tract's population centre to the nearest
-                open acute care hospital of any size, or to the nearest hospital with 50 or more beds that is not a Critical Access
-                Hospital (bed count is used as a rough stand-in for the range of services), in 5-mile bands, as a share of the chosen
-                group. Bars beyond the distance chosen with the slider are shown in red.
-                Rural = USDA nonmetro county. Sources: CMS Provider of Services file; Census Geocoder; 2020 Census tract population centres.
-                Data: <a href="project/data/fig_beyond.json">JSON</a>.
-            </figcaption>
-        </figure>
+        <section class="text-section" id="data">
+            <h2>Data</h2>
+            <!-- Your own writing: sources, how you accessed them, automation and replication -->
+            <p>[Your data section]</p>
+        </section>
 
-        <!-- Your own commentary on Figure 4 -->
-        <p>[What Figure 4 shows]</p>
+        <section class="text-section" id="tools">
+            <h2>Tools</h2>
+            <!-- Your own writing: cleaning and analysis approach, challenges, how you solved them -->
+            <p>[Your tools section]</p>
+        </section>
 
-        <figure>
-            <div id="fig4" class="vega-chart"></div>
-            <figcaption>
-                Figure 5. Median total margin of rural hospitals in each of the five years before they closed (closures matched to CMS
-                records with cost-report data), compared with all rural hospitals that stayed open.
-                Sources: CMS Hospital Provider Cost Report; UNC Sheps Center.
-                Data: <a href="project/data/fig4_finances.json">JSON</a>.
-            </figcaption>
-        </figure>
-
-        <!-- Your own commentary on Figure 5 -->
-        <p>[What Figure 5 shows]</p>
-
-        <figure>
-            <div id="fig5" class="vega-chart"></div>
-            <figcaption>
-                Figure 6. Machine learning: factors that best distinguish rural hospitals that closed from those that stayed open,
-                ranked by permutation importance in a random forest classifier (5-fold cross-validation).
-                Sources: CMS Hospital Provider Cost Report; CMS Provider of Services file; UNC Sheps Center; 2020 Census. Data: <a href="project/data/fig5_model.json">JSON</a>.
-            </figcaption>
-        </figure>
-
-        <!-- Your own commentary on Figure 6 -->
-        <p>[What Figure 6 shows]</p>
-
-        <!-- Empty figures show a "Chart coming soon" box until a chart is added -->
-        <figure id="fig6"></figure>
-
-        <h2>Data</h2>
-        <!-- Your own writing: sources, how you accessed them, automation and replication -->
-        <p>[Your data section]</p>
-
-        <h2>Tools</h2>
-        <!-- Your own writing: cleaning and analysis approach, challenges, how you solved them -->
-        <p>[Your tools section]</p>
-
-        <h2>Conclusions</h2>
-        <!-- Your own writing -->
-        <p>[Your conclusions]</p>
+        <section class="text-section" id="conclusions">
+            <h2>Conclusions</h2>
+            <!-- Your own writing -->
+            <p>[Your conclusions]</p>
+        </section>
 
         <p class="chart-note">Code and data: <a href="https://github.com/ritikakini/ritikakini.github.io">github.com/ritikakini/ritikakini.github.io</a></p>
 
@@ -130,15 +143,36 @@
 <script>
     // ---------- Charts ----------
     // Chart files live in project/visualizations/ and their data in project/data/.
-    // The chart files refer to their data as "data/web/...", so that path is
+    // The chart files refer to their data as "data/..." (older files: "data/web/..."), so that path is
     // corrected here before each chart is drawn.
     const options = { actions: false, renderer: "svg" };
+    // Side-by-side charts (like the two maps in Figure 1): size each one to fill the space available
+    function fitSideBySide(spec, element) {
+        if (!spec.hconcat) return spec;
+        const available = document.querySelector(element).clientWidth;
+        const gap = spec.spacing || 20;
+        const n = spec.hconcat.length;
+        const w = Math.floor((available - gap * (n - 1) - 24) / n);
+        const h = Math.round(w * 0.68);
+        spec.hconcat.forEach(view => {
+            view.width = w;
+            view.height = h;
+            (view.layer || []).forEach(layer => {             // keep the closures count in the map's bottom-right corner
+                if (layer.mark && layer.mark.type === "text" && typeof layer.mark.x === "number") {
+                    layer.mark.x = w - 2;
+                    layer.mark.y = h - 2;
+                }
+            });
+        });
+        return spec;
+    }
+
     function embed(id, file) {
         fetch("project/visualizations/" + file)
             .then(response => response.json())
             .then(spec => {
-                const fixed = JSON.parse(JSON.stringify(spec).replaceAll('"data/web/', '"project/data/'));
-                return vegaEmbed(id, fixed, options);
+                const fixed = JSON.parse(JSON.stringify(spec).replaceAll('"data/web/', '"project/data/').replaceAll('"data/', '"project/data/'));
+                return vegaEmbed(id, fitSideBySide(fixed, id), options);
             })
             .catch(error => console.error("Could not draw " + file, error));
     }

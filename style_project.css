@@ -299,3 +299,78 @@ footer { color: var(--muted); font-size: 0.85rem; margin-top: 48px; }
 .project .vega-bindings input { accent-color: var(--accent); vertical-align: middle; }
 /* Tooltips in the site font */
 #vg-tooltip-element { font-family: var(--body); font-size: 13px; }
+
+/* ======================================================
+   Project page: sections, dividers and explanations
+   ====================================================== */
+/* Each chart and each written section sits in its own block, separated by a hairline */
+.project .chart-section,
+.project .text-section {
+    border-top: 1px solid var(--line);
+    margin-top: 56px;
+    padding-top: 40px;
+}
+.project .text-section h2 { margin-top: 0; }
+.project .text-section h2::before {          /* short raspberry bar above each written section */
+    content: "";
+    display: block;
+    width: 36px;
+    height: 4px;
+    border-radius: 2px;
+    background: #c0777e;
+    margin-bottom: 14px;
+}
+
+/* Small "Figure 1" label with a teal bar, above each chart */
+.project .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 18px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+.project .eyebrow::before {
+    content: "";
+    width: 36px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--accent);
+}
+
+/* "What this shows" box under each chart */
+.project .explain {
+    margin-top: 24px;
+    padding: 18px 22px;
+    background: #f8f5f4;
+    border-left: 4px solid #c0777e;
+    border-radius: 0 10px 10px 0;
+}
+.project .explain h3 {
+    margin: 0 0 8px;
+    font-family: var(--body);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+.project .explain p { max-width: 68ch; }
+.project .explain p:last-child { margin-bottom: 0; }
+.project .chart-note { margin-top: 56px; }
+
+/* Figure 1: each map's control sits under that map */
+.project .map-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 4px;
+}
+.project .map-controls .vega-bind { font-family: var(--body); font-size: 0.9rem; color: var(--muted); }
+.project .map-controls select { max-width: 100%; }
+.project .map-controls input[type="range"] { accent-color: #9c2b29; vertical-align: middle; }   /* dark coral */
+.project .map-controls .vega-bind-name { display: block; margin-bottom: 4px; }
+.project .map-controls input[type="range"] { width: 70%; }

@@ -17,6 +17,14 @@
 
     <!-- All formatting lives in style.css (same folder) -->
     <link rel="stylesheet" href="style.css">
+    <style>
+        .map-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin: 4px 0 16px; }
+        .map-controls .vega-bind { font-size: 0.9rem; color: var(--muted, #5b6573); }
+        .map-controls input[type="range"] { accent-color: #9c2b29; vertical-align: middle; }
+        .map-controls select { max-width: 100%; }
+        .map-controls .vega-bind-name { display: block; margin-bottom: 4px; }
+        .map-controls input[type="range"] { width: 70%; }
+    </style>
 </head>
 
 <body>
@@ -117,9 +125,14 @@
 
         <section class="week" id="week6">
             <p class="week-number">Week 6</p>
-            <h2>Task title</h2>
-            <p>Describe this week’s task and what the chart shows.</p>
-            <figure id="chart6"></figure>
+            <h2>UK Devolution Dashboard</h2>
+            <p>Six charts of the unemployment rate in three devolved nations (Scotland, Wales and Northern Ireland) and three English
+               regions with devolved mayors (London, the West Midlands and the North West). The six series were downloaded from the
+               ONS API with a Python loop, saved to GitHub, and embedded on the dashboard with a JavaScript loop.</p>
+            <!-- Your own comment on the dashboard, if you'd like one -->
+            <p><a href="DevolutionDashboard.html">Open the UK Devolution Dashboard</a></p>
+            <!-- Replace the link below with your Google Colab notebook link (sharing: anyone with the link can view) -->
+            <p><a href="[your Colab link]">Google Colab notebook (loop download from the ONS API)</a></p>
         </section>
 
         <section class="week" id="week7">
@@ -141,21 +154,19 @@
             <figure id="chart8a"></figure>
             <h3>How much have prices changed over time with prices indexed to 2020 levels?</h3>
             <figure id="chart8b"></figure>
-            <p>To create these charts I collapsed the data by grouping London prices by item and taking the median for each group to simplify the data. </p>
-            <p>The bar chart shows the relative price increase from 2020 to 2025 while the line chart shows price level changes relative to 2020 prices. </p>
         </section>
 
         <section class="week" id="week9">
             <p class="week-number">Week 9</p>
             <h2>Two Interactive Charts</h2>
-            <p>Two charts from my class project on rural hospitals in the United States, interactive controls included below the each chart.</p>
 
             <h3>Hospital coverage and rural hospital closures by state (drop-down menu and slider)</h3>
             <figure id="chart9a"></figure>
+            <!-- The map's controls appear here: the menu under the left map, the slider under the right map -->
+            <div class="map-controls"><div id="coverage-menu"></div><div id="closures-slider"></div></div>
 
             <h3>How far people live from a hospital (slider and drop-down menu)</h3>
             <figure id="chart9b"></figure>
-
         </section>
 
         <section class="week" id="week10">
@@ -167,10 +178,10 @@
 
             <h3>Machine learning: what predicts a rural hospital closing?</h3>
             <!-- Your own hypothesis (25 words or fewer) -->
-            <p><strong>Hypothesis:</strong> What characteristics of rural hospitals are associated with or more important for predicting hospital closures? </p>
+            <p><strong>Hypothesis:</strong> [Your hypothesis]</p>
             <figure id="chart10b"></figure>
             <!-- Your own comment on what you found (25 words or fewer) -->
-            <p><strong>What I found: Hospital type and size is actually the strongest predictor of hospital closure with total margin as a not very close second factor.</strong> </p>
+            <p><strong>What I found:</strong> [Your comment]</p>
             <!-- Replace the link below with your Google Colab notebook link (sharing: anyone with the link can view) -->
             <p><a href="[your Colab link]">Google Colab notebook (random forest classifier, scikit-learn)</a></p>
         </section>
@@ -240,14 +251,35 @@
     
 
     // Weeks 9 and 10: charts from my project (files in project/visualizations/, data in project/data/).
-    // The project chart files refer to their data as "data/web/...", so that path is corrected here,
+    // The project chart files refer to their data as "data/..." (older files: "data/web/..."), so that path is corrected here,
     // and the font is switched to match this page.
+    // Side-by-side charts (like the two maps in Figure 1): size each one to fill the space available
+    function fitSideBySide(spec, element) {
+        if (!spec.hconcat) return spec;
+        const available = document.querySelector(element).clientWidth;
+        const gap = spec.spacing || 20;
+        const n = spec.hconcat.length;
+        const w = Math.floor((available - gap * (n - 1) - 24) / n);
+        const h = Math.round(w * 0.68);
+        spec.hconcat.forEach(view => {
+            view.width = w;
+            view.height = h;
+            (view.layer || []).forEach(layer => {             // keep the closures count in the map's bottom-right corner
+                if (layer.mark && layer.mark.type === "text" && typeof layer.mark.x === "number") {
+                    layer.mark.x = w - 2;
+                    layer.mark.y = h - 2;
+                }
+            });
+        });
+        return spec;
+    }
+
     function embedProject(id, file) {
         fetch("project/visualizations/" + file)
             .then(response => response.json())
             .then(spec => {
-                const fixed = JSON.parse(JSON.stringify(spec).replaceAll('"data/web/', '"project/data/'));
-                return vegaEmbed(id, fixed, { actions: false, config: { font: "IBM Plex Sans, sans-serif" } });
+                const fixed = JSON.parse(JSON.stringify(spec).replaceAll('"data/web/', '"project/data/').replaceAll('"data/', '"project/data/'));
+                return vegaEmbed(id, fitSideBySide(fixed, id), { actions: false, config: { font: "IBM Plex Sans, sans-serif" } });
             })
             .catch(error => console.error("Could not draw " + file, error));
     }
