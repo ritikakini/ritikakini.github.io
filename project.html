@@ -34,6 +34,8 @@
         <!-- ===== Figure 1 ===== -->
         <section class="chart-section" id="figure-1">
             <p class="eyebrow">Figure 1</p>
+            <!-- Your own introduction to Figure 1: what the reader is about to see -->
+            <p class="lead">[Your introduction to Figure 1]</p>
             <figure>
                 <div id="fig1" class="vega-chart"></div>
                 <!-- The map's controls appear here: the menu under the left map, the slider under the right map -->
@@ -50,6 +52,8 @@
         <!-- ===== Figure 2 ===== -->
         <section class="chart-section" id="figure-2">
             <p class="eyebrow">Figure 2</p>
+            <!-- Your own introduction to Figure 2: what the reader is about to see -->
+            <p class="lead">[Your introduction to Figure 2]</p>
             <figure>
                 <div id="fig2" class="vega-chart"></div>
                 <figcaption>Rural hospital closures per year (matched to CMS records), split by whether any services remained afterwards. 2021 excluded. Source: UNC Sheps Center, Rural Hospital Closures 2005–Current. Data: <a href="project/data/fig3_closures.json">JSON</a>.</figcaption>
@@ -64,6 +68,8 @@
         <!-- ===== Figure 3 ===== -->
         <section class="chart-section" id="figure-3">
             <p class="eyebrow">Figure 3</p>
+            <!-- Your own introduction to Figure 3: what the reader is about to see -->
+            <p class="lead">[Your introduction to Figure 3]</p>
             <figure>
                 <div id="fig3" class="vega-chart"></div>
                 <figcaption>Straight-line distance from each census tract's population centre to the nearest hospital, for tracts whose nearest hospital later closed (method as in GAO-21-93). Sources: UNC Sheps Center; CMS; Census Geocoder; 2020 Census. Data: <a href="project/data/fig2_distance.json">JSON</a>.</figcaption>
@@ -75,27 +81,35 @@
             </div>
         </section>
 
-        <!-- ===== Figure 4 ===== -->
-        <section class="chart-section" id="figure-4">
-            <p class="eyebrow">Figure 4</p>
+        <!-- ===== Figures 4 and 5 ===== -->
+        <section class="chart-section" id="figures-4-5">
+            <p class="eyebrow">Figures 4 and 5</p>
+
+            <!-- Your own introduction to Figure 4: what the reader is about to see -->
+            <p class="lead">[Your introduction to Figure 4]</p>
             <figure>
-                <div id="fig_beyond" class="vega-chart"></div>
-                <figcaption>Histogram of residents by straight-line distance from their census tract's population centre to the nearest open acute care hospital of any size, or to the nearest hospital with 50 or more beds that is not a Critical Access Hospital (bed count is used as a rough stand-in for the range of services), in 5-mile bands, as a share of the chosen group. Bars beyond the distance chosen with the slider are shown in red. Rural = USDA nonmetro county. Sources: CMS Provider of Services file; Census Geocoder; 2020 Census tract population centres. Data: <a href="project/data/fig_beyond.json">JSON</a>.</figcaption>
+                <div id="fig_beyond_any" class="vega-chart"></div>
+                <figcaption>Figure 4. Histogram of residents by straight-line distance from their census tract's population centre to the
+                    nearest open acute care hospital of any size, in 5-mile bands. Bars beyond the distance chosen with the slider are shown
+                    in light teal; Figures 4 and 5 share the same vertical scale. Rural = USDA nonmetro county. Sources: CMS Provider of Services file; Census Geocoder; 2020 Census tract
+                    population centres. Data: <a href="project/data/fig_beyond.json">JSON</a>.</figcaption>
             </figure>
             <div class="explain">
                 <h3>What this shows</h3>
                 <!-- Your own explanation of Figure 4 -->
                 <p>[Your explanation]</p>
             </div>
-        </section>
 
-        <!-- ===== Figure 5 ===== -->
-        <section class="chart-section" id="figure-5">
-            <p class="eyebrow">Figure 5</p>
-            <figure>
-                <div id="fig4" class="vega-chart"></div>
-                <figcaption>Median total margin of rural hospitals in each of the five years before they closed (closures matched to CMS records with cost-report data), compared with all rural hospitals that stayed open. Sources: CMS Hospital Provider Cost Report; UNC Sheps Center. Data: <a href="project/data/fig4_finances.json">JSON</a>.</figcaption>
+            <div class="second-figure">
+                <!-- Your own introduction to Figure 5: what the reader is about to see -->
+                <p class="lead">[Your introduction to Figure 5]</p>
+                <figure>
+                <div id="fig_beyond_large" class="vega-chart"></div>
+                <figcaption>Figure 5. As Figure 4, but distance to the nearest hospital with 50 or more beds that is not a Critical Access
+                    Hospital (bed count is a rough stand-in for the range of services a hospital offers). Bars beyond the distance chosen with
+                    the slider are shown in light teal.</figcaption>
             </figure>
+            </div>
             <div class="explain">
                 <h3>What this shows</h3>
                 <!-- Your own explanation of Figure 5 -->
@@ -106,13 +120,31 @@
         <!-- ===== Figure 6 ===== -->
         <section class="chart-section" id="figure-6">
             <p class="eyebrow">Figure 6</p>
+            <!-- Your own introduction to Figure 6: what the reader is about to see -->
+            <p class="lead">[Your introduction to Figure 6]</p>
+            <figure>
+                <div id="fig4" class="vega-chart"></div>
+                <figcaption>Median total margin of rural hospitals in each of the five years before they closed (closures matched to CMS records with cost-report data), compared with all rural hospitals that stayed open. Sources: CMS Hospital Provider Cost Report; UNC Sheps Center. Data: <a href="project/data/fig4_finances.json">JSON</a>.</figcaption>
+            </figure>
+            <div class="explain">
+                <h3>What this shows</h3>
+                <!-- Your own explanation of Figure 6 -->
+                <p>[Your explanation]</p>
+            </div>
+        </section>
+
+        <!-- ===== Figure 7 ===== -->
+        <section class="chart-section" id="figure-7">
+            <p class="eyebrow">Figure 7</p>
+            <!-- Your own introduction to Figure 7: what the reader is about to see -->
+            <p class="lead">[Your introduction to Figure 7]</p>
             <figure>
                 <div id="fig5" class="vega-chart"></div>
                 <figcaption>Machine learning: factors that best distinguish rural hospitals that closed from those that stayed open, measured by permutation importance in a random forest classifier (5-fold cross-validation) and shown as each factor's share of the total. Sources: CMS Hospital Provider Cost Report; CMS Provider of Services file; UNC Sheps Center; 2020 Census. Data: <a href="project/data/fig5_model.json">JSON</a>.</figcaption>
             </figure>
             <div class="explain">
                 <h3>What this shows</h3>
-                <!-- Your own explanation of Figure 6 -->
+                <!-- Your own explanation of Figure 7 -->
                 <p>[Your explanation]</p>
             </div>
         </section>
@@ -152,13 +184,14 @@
         const available = document.querySelector(element).clientWidth;
         const gap = spec.spacing || 20;
         const n = spec.hconcat.length;
-        const w = Math.floor((available - gap * (n - 1) - 24) / n);
+        const allowance = spec.hconcat[0].projection ? 24 : 110;        // charts with axes need room for axis labels
+        const w = Math.floor((available - gap * (n - 1) - allowance) / n);
         const h = Math.round(w * 0.68);
         spec.hconcat.forEach(view => {
             view.width = w;
             view.height = h;
             (view.layer || []).forEach(layer => {             // keep the closures count in the map's bottom-right corner
-                if (layer.mark && layer.mark.type === "text" && typeof layer.mark.x === "number") {
+                if (layer.mark && layer.mark.type === "text" && layer.mark.align === "right" && typeof layer.mark.x === "number") {
                     layer.mark.x = w - 2;
                     layer.mark.y = h - 2;
                 }
@@ -179,9 +212,10 @@
     embed('#fig1', "project_fig1.json");
     embed('#fig2', "project_fig3.json");   // closures per year
     embed('#fig3', "project_fig2.json");   // distance before and after closure
-    embed('#fig_beyond', "project_fig_beyond.json");   // people far from a hospital (slider)
-    embed('#fig4', "project_fig4.json");   // Figure 5: finances before closure
-    embed('#fig5', "project_fig5.json");   // Figure 6: machine learning
+    embed('#fig_beyond_any', "project_fig_beyond_any.json");       // Figure 4: distance to any hospital
+    embed('#fig_beyond_large', "project_fig_beyond_large.json");   // Figure 5: distance to a hospital with 50+ beds
+    embed('#fig4', "project_fig4.json");   // Figure 6: finances before closure
+    embed('#fig5', "project_fig5.json");   // Figure 7: machine learning
 </script>
 </body>
 </html>
