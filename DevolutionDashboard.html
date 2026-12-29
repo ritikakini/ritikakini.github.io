@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>UK Devolution Dashboard | Ritika Kini</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Vega-Lite for charts -->
+    <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.3"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0"></script>
+
+    <!-- Site styles (header, fonts, colours) -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Styles for this page only: the dashboard grid -->
+    <style>
+        .dashboard { max-width: 1120px; margin: 0 auto; padding: 40px 32px 96px; }
+        .dashboard h1 { font-family: var(--heading); font-weight: 700; font-variant-numeric: lining-nums;
+                        font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.1; margin: 0 0 12px; }
+        .dashboard .intro { color: var(--muted); max-width: 68ch; margin: 0 0 8px; }
+        .dashboard .notebook-link { margin: 0 0 32px; }
+        .dashboard .notebook-link a { color: var(--accent); font-weight: 600; }
+
+        /* Six charts as a grid: 3 x 2 on wide screens, 2 x 3 on tablets, 1 column on phones */
+        .chart-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+        .chart-grid figure { margin: 0; background: var(--surface, #ffffff); border: 2px solid #d5d8e0;
+                             border-radius: 14px; padding: 0; overflow: hidden; }
+        .chart-grid .vega-embed { width: 100%; }
+        .dashboard .source { margin-top: 24px; font-size: 0.85rem; color: var(--muted); }
+
+        @media (max-width: 960px) { .chart-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 620px) { .chart-grid { grid-template-columns: 1fr; } .dashboard { padding: 24px 20px 64px; } }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <a class="site-name" href="./">Ritika Kini</a>
+        <nav class="site-nav" aria-label="Site">
+            <a href="./">Home</a>
+            <a href="portfoliotasks.html">Portfolio</a>
+            <a href="project.html">Project</a>
+        </nav>
+    </header>
+
+    <main class="dashboard">
+        <h1>UK Devolution Dashboard</h1>
+        <!-- Write your own introduction here -->
+        <p class="intro">[Your introduction]</p>
+        <!-- Replace the link with your Google Colab notebook (sharing: anyone with the link can view) -->
+        <p class="notebook-link"><a href="PASTE-YOUR-COLAB-LINK-HERE" target="_blank">View my Google Colab notebook</a></p>
+
+        <!-- Six empty places for charts, with ids c1 to c6. The loop below fills them in. -->
+        <div class="chart-grid">
+            <figure id="c1"></figure>
+            <figure id="c2"></figure>
+            <figure id="c3"></figure>
+            <figure id="c4"></figure>
+            <figure id="c5"></figure>
+            <figure id="c6"></figure>
+        </div>
+
+        <p class="source">Data: Office for National Statistics, Labour Force Survey, unemployment rate (aged 16 and over, seasonally adjusted, rolling three-month average). Downloaded with a loop from the ONS API and stored on GitHub.</p>
+    </main>
+
+<script>
+    // 1. THE LIST TO LOOP OVER: one series per chart (the ONS series code and the region's name)
+    let regions = [
+        {code: "ycnn", name: "Scotland"},
+        {code: "ycnm", name: "Wales"},
+        {code: "ycno", name: "Northern Ireland"},
+        {code: "ycni", name: "London"},
+        {code: "ycng", name: "West Midlands"},
+        {code: "ycnd", name: "North West"}
+    ];
+
+    // 2. WHERE THE DATA FILES ARE: the "raw" link to the data folder in my GitHub repo (ending in /)
+    let baseUrl = "https://raw.githubusercontent.com/ritikakini/ritikakini.github.io/main/data/";
+
+    // 3. A TEMPLATE CHART: the same for every chart, except the data link and title (filled in by the loop)
+    let templateSpec = {
+        "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+        "background": null,
+        "width": "container",
+        "height": 230,
+        "autosize": {"type": "fit", "contains": "padding"},
+        "padding": 16,
+        "title": {"text": "", "anchor": "start", "fontSize": 15, "color": "#1b2430",
+                  "font": "Cormorant Garamond, Georgia, serif", "fontWeight": 700},
+        "data": {"url": "", "format": {"type": "json", "property": "months"}},   // the ONS puts monthly data inside "months"
+        "transform": [
+            {"calculate": "toNumber(datum.year)", "as": "yearNum"},
+            {"filter": "datum.yearNum >= 2015"},                                     // a conditional: 2015 onwards
+            {"calculate": "indexof(['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'], upper(substring(datum.date, 5, 8)))", "as": "monthIndex"},
+            {"calculate": "datetime(datum.yearNum, datum.monthIndex, 1)", "as": "period"},
+            {"calculate": "toNumber(datum.value)", "as": "rate"}
+        ],
+        "mark": {"type": "line", "color": "#1f7a72", "strokeWidth": 2},
+        "encoding": {
+            "x": {"field": "period", "type": "temporal", "title": null,
+                  "axis": {"format": "%Y", "tickCount": 4, "grid": false, "labelColor": "#5b6573"}},
+            "y": {"field": "rate", "type": "quantitative", "title": "Unemployment rate (%)",
+                  "scale": {"domain": [0, 10]},                                       // same scale on every chart, so they can be compared
+                  "axis": {"tickCount": 5, "domain": false, "ticks": false, "labelColor": "#5b6573",
+                           "titleColor": "#5b6573", "titleFontWeight": "normal", "gridColor": "#eceef1"}},
+            "tooltip": [{"field": "date", "title": "Period ending"},
+                        {"field": "rate", "title": "Unemployment rate (%)", "format": ".1f"}]
+        },
+        "config": {"view": {"stroke": null}, "font": "Source Sans 3, Segoe UI, Helvetica, Arial, sans-serif"}
+    };
+
+    // 4. THE LOOP: runs once for each region. The embed function is written once, inside the loop.
+    for (let i = 0; i < regions.length; i++) {
+        let spec = structuredClone(templateSpec);                              // a fresh copy for each chart
+        spec.data.url = `${baseUrl}unemployment_${regions[i].code}.json`;     // e.g. .../data/unemployment_ycnn.json
+        spec.title.text = regions[i].name;
+        vegaEmbed(`#c${i + 1}`, spec, {actions: false});                       // chart 1 goes in #c1, chart 2 in #c2, ...
+    }
+</script>
+</body>
+</html>
