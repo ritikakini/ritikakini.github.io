@@ -77,8 +77,8 @@
         {code: "ycnd", name: "North West"}
     ];
 
-    // 2. WHERE THE DATA FILES ARE: the "raw" link to the data folder in my GitHub repo (ending in /)
-    let baseUrl = "https://raw.githubusercontent.com/ritikakini/ritikakini.github.io/main/data/";
+    // 2. WHERE THE DATA FILES ARE: the "raw" link to the visualizations folder in my GitHub repo (ending in /)
+    let baseUrl = "https://raw.githubusercontent.com/ritikakini/ritikakini.github.io/main/visualizations/";
 
     // 3. A TEMPLATE CHART: the same for every chart, except the data link and title (filled in by the loop)
     let templateSpec = {
@@ -115,7 +115,7 @@
     // 4. THE LOOP: runs once for each region. The embed function is written once, inside the loop.
     for (let i = 0; i < regions.length; i++) {
         let spec = structuredClone(templateSpec);                              // a fresh copy for each chart
-        spec.data.url = `${baseUrl}unemployment_${regions[i].code}.json`;     // e.g. .../data/unemployment_ycnn.json
+        spec.data.url = `${baseUrl}unemployment_${regions[i].code}.json`;     // e.g. .../visualizations/unemployment_ycnn.json
         spec.title.text = regions[i].name;
         vegaEmbed(`#c${i + 1}`, spec, {actions: false});                       // chart 1 goes in #c1, chart 2 in #c2, ...
     }
