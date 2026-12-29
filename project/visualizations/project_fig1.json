@@ -44,14 +44,9 @@
   "title": {
     "text": "504 rural counties, home to 5.5 million people, have no hospital",
     "subtitle": [
-      "Rural hospitals are the nearest hospital for 45.1 million Americans (13.6%). States are shaded by the measure you choose below:",
-      "darker means more hospital coverage. Drag the slider to add rural hospital closures year by year."
+      "Left: states shaded by the measure chosen in the menu below (darker = more hospital coverage).",
+      "Right: rural hospitals that closed since 2005; drag the slider to add them year by year."
     ]
-  },
-  "width": "container",
-  "height": 460,
-  "projection": {
-    "type": "albersUsa"
   },
   "params": [
     {
@@ -64,7 +59,8 @@
           "All hospitals per 100,000 residents",
           "% of rural counties with a hospital"
         ],
-        "name": "Shade states by "
+        "name": "Shade states by ",
+        "element": "#coverage-menu"
       }
     },
     {
@@ -75,257 +71,304 @@
         "min": 2005,
         "max": 2026,
         "step": 1,
-        "name": "Rural hospital closures up to "
+        "name": "Rural hospital closures up to ",
+        "element": "#closures-slider"
       }
     }
   ],
-  "layer": [
+  "spacing": 40,
+  "hconcat": [
     {
-      "data": {
-        "url": "https://cdn.jsdelivr.net/npm/vega-datasets@2.8.0/data/us-10m.json",
-        "format": {
-          "type": "topojson",
-          "feature": "states"
-        }
+      "title": {
+        "text": "Hospital coverage",
+        "anchor": "start",
+        "fontSize": 14,
+        "fontWeight": 600,
+        "color": "#1b2430",
+        "offset": 6
       },
-      "mark": {
-        "type": "geoshape",
-        "fill": "#eef0ee",
-        "stroke": "#ffffff",
-        "strokeWidth": 0.8
-      }
-    },
-    {
-      "params": [
+      "width": 315,
+      "height": 225,
+      "projection": {
+        "type": "albersUsa"
+      },
+      "layer": [
         {
-          "name": "hover",
-          "select": {
-            "type": "point",
-            "on": "pointerover",
-            "clear": "pointerout"
+          "data": {
+            "url": "https://cdn.jsdelivr.net/npm/vega-datasets@2.8.0/data/us-10m.json",
+            "format": {
+              "type": "topojson",
+              "feature": "states"
+            }
+          },
+          "mark": {
+            "type": "geoshape",
+            "fill": "#eef0ee",
+            "stroke": "#ffffff",
+            "strokeWidth": 0.8
           }
-        }
-      ],
-      "data": {
-        "url": "https://cdn.jsdelivr.net/npm/vega-datasets@2.8.0/data/us-10m.json",
-        "format": {
-          "type": "topojson",
-          "feature": "states"
-        }
-      },
-      "transform": [
+        },
         {
-          "lookup": "id",
-          "from": {
-            "data": {
-              "url": "data/web/fig1_states.csv",
-              "format": {
-                "type": "csv",
-                "parse": {
-                  "id": "number",
-                  "per_100k": "number",
-                  "rural_per_100k": "number",
-                  "pct_rural_counties_with_hospital": "number",
-                  "hospitals": "number",
-                  "rural_hospitals": "number",
-                  "rural_counties": "number",
-                  "rural_counties_no_hospital": "number",
-                  "people_in_counties_no_hospital": "number"
-                }
+          "params": [
+            {
+              "name": "hover",
+              "select": {
+                "type": "point",
+                "on": "pointerover",
+                "clear": "pointerout"
+              }
+            }
+          ],
+          "data": {
+            "url": "https://cdn.jsdelivr.net/npm/vega-datasets@2.8.0/data/us-10m.json",
+            "format": {
+              "type": "topojson",
+              "feature": "states"
+            }
+          },
+          "transform": [
+            {
+              "lookup": "id",
+              "from": {
+                "data": {
+                  "url": "data/fig1_states.csv",
+                  "format": {
+                    "type": "csv",
+                    "parse": {
+                      "id": "number",
+                      "per_100k": "number",
+                      "rural_per_100k": "number",
+                      "pct_rural_counties_with_hospital": "number",
+                      "hospitals": "number",
+                      "rural_hospitals": "number",
+                      "rural_counties": "number",
+                      "rural_counties_no_hospital": "number",
+                      "people_in_counties_no_hospital": "number"
+                    }
+                  }
+                },
+                "key": "id",
+                "fields": [
+                  "state",
+                  "per_100k",
+                  "rural_per_100k",
+                  "pct_rural_counties_with_hospital",
+                  "hospitals",
+                  "rural_hospitals",
+                  "rural_counties",
+                  "rural_counties_no_hospital",
+                  "people_in_counties_no_hospital"
+                ]
               }
             },
-            "key": "id",
-            "fields": [
-              "state",
-              "per_100k",
-              "rural_per_100k",
-              "pct_rural_counties_with_hospital",
-              "hospitals",
-              "rural_hospitals",
-              "rural_counties",
-              "rural_counties_no_hospital",
-              "people_in_counties_no_hospital"
+            {
+              "calculate": "measure == 'Rural hospitals per 100,000 rural residents' ? datum.rural_per_100k : measure == 'All hospitals per 100,000 residents' ? datum.per_100k : measure == '% of rural counties with a hospital' ? datum.pct_rural_counties_with_hospital : null",
+              "as": "shade"
+            },
+            {
+              "filter": "isValid(datum.shade)"
+            }
+          ],
+          "mark": {
+            "type": "geoshape",
+            "stroke": "#ffffff",
+            "strokeWidth": 0.8
+          },
+          "encoding": {
+            "color": {
+              "field": "shade",
+              "type": "quantitative",
+              "title": "Lighter = less coverage, darker = more",
+              "scale": {
+                "range": [
+                  "#f2faf8",
+                  "#679594",
+                  "#1f7a72",
+                  "#1f4c48"
+                ],
+                "zero": false
+              },
+              "legend": {
+                "orient": "top",
+                "direction": "horizontal",
+                "gradientLength": 260,
+                "gradientThickness": 10,
+                "titleFontSize": 12.5,
+                "titleLimit": 400
+              }
+            },
+            "strokeWidth": {
+              "condition": {
+                "param": "hover",
+                "empty": false,
+                "value": 2.2
+              },
+              "value": 0.8
+            },
+            "stroke": {
+              "condition": {
+                "param": "hover",
+                "empty": false,
+                "value": "#1b2430"
+              },
+              "value": "#ffffff"
+            },
+            "tooltip": [
+              {
+                "field": "state",
+                "title": "State"
+              },
+              {
+                "field": "rural_per_100k",
+                "title": "Rural hospitals per 100,000 rural residents",
+                "format": ".1f"
+              },
+              {
+                "field": "per_100k",
+                "title": "All hospitals per 100,000 residents",
+                "format": ".1f"
+              },
+              {
+                "field": "rural_hospitals",
+                "title": "Rural hospitals"
+              },
+              {
+                "field": "hospitals",
+                "title": "All hospitals"
+              },
+              {
+                "field": "rural_counties_no_hospital",
+                "title": "Rural counties with no hospital"
+              },
+              {
+                "field": "rural_counties",
+                "title": "Rural counties"
+              },
+              {
+                "field": "people_in_counties_no_hospital",
+                "title": "People in rural counties with no hospital",
+                "format": ","
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "text": "Rural hospital closures",
+        "anchor": "start",
+        "fontSize": 14,
+        "fontWeight": 600,
+        "color": "#1b2430",
+        "offset": 6
+      },
+      "width": 315,
+      "height": 225,
+      "projection": {
+        "type": "albersUsa"
+      },
+      "layer": [
+        {
+          "data": {
+            "url": "https://cdn.jsdelivr.net/npm/vega-datasets@2.8.0/data/us-10m.json",
+            "format": {
+              "type": "topojson",
+              "feature": "states"
+            }
+          },
+          "mark": {
+            "type": "geoshape",
+            "fill": "#e9ecea",
+            "stroke": "#ffffff",
+            "strokeWidth": 0.8
+          }
+        },
+        {
+          "data": {
+            "url": "data/fig1_closures.csv"
+          },
+          "transform": [
+            {
+              "filter": "datum.year <= upToYear"
+            }
+          ],
+          "mark": {
+            "type": "point",
+            "shape": "cross",
+            "size": 34,
+            "filled": true,
+            "color": "#9c2b29",
+            "stroke": "#ffffff",
+            "strokeWidth": 0.6
+          },
+          "encoding": {
+            "longitude": {
+              "field": "lon",
+              "type": "quantitative"
+            },
+            "latitude": {
+              "field": "lat",
+              "type": "quantitative"
+            },
+            "tooltip": [
+              {
+                "field": "hospital",
+                "title": "Closed hospital"
+              },
+              {
+                "field": "state",
+                "title": "State"
+              },
+              {
+                "field": "year",
+                "title": "Closed"
+              },
+              {
+                "field": "left",
+                "title": "Left behind"
+              }
             ]
           }
         },
         {
-          "calculate": "measure == 'Rural hospitals per 100,000 rural residents' ? datum.rural_per_100k : measure == 'All hospitals per 100,000 residents' ? datum.per_100k : measure == '% of rural counties with a hospital' ? datum.pct_rural_counties_with_hospital : null",
-          "as": "shade"
-        },
-        {
-          "filter": "isValid(datum.shade)"
-        }
-      ],
-      "mark": {
-        "type": "geoshape",
-        "stroke": "#ffffff",
-        "strokeWidth": 0.8
-      },
-      "encoding": {
-        "color": {
-          "field": "shade",
-          "type": "quantitative",
-          "title": "Lighter = less coverage, darker = more",
-          "scale": {
-            "range": [
-              "#f2faf8",
-              "#8fcdc5",
-              "#1f7a72",
-              "#0d4743"
-            ],
-            "zero": false
+          "data": {
+            "url": "data/fig1_closures.csv"
           },
-          "legend": {
-            "orient": "top",
-            "direction": "horizontal",
-            "gradientLength": 260,
-            "gradientThickness": 10,
-            "titleFontSize": 12.5,
-            "titleLimit": 400
-          }
-        },
-        "strokeWidth": {
-          "condition": {
-            "param": "hover",
-            "empty": false,
-            "value": 2.2
-          },
-          "value": 0.8
-        },
-        "stroke": {
-          "condition": {
-            "param": "hover",
-            "empty": false,
-            "value": "#1b2430"
-          },
-          "value": "#ffffff"
-        },
-        "tooltip": [
-          {
-            "field": "state",
-            "title": "State"
-          },
-          {
-            "field": "rural_per_100k",
-            "title": "Rural hospitals per 100,000 rural residents",
-            "format": ".1f"
-          },
-          {
-            "field": "per_100k",
-            "title": "All hospitals per 100,000 residents",
-            "format": ".1f"
-          },
-          {
-            "field": "rural_hospitals",
-            "title": "Rural hospitals"
-          },
-          {
-            "field": "hospitals",
-            "title": "All hospitals"
-          },
-          {
-            "field": "rural_counties_no_hospital",
-            "title": "Rural counties with no hospital"
-          },
-          {
-            "field": "rural_counties",
-            "title": "Rural counties"
-          },
-          {
-            "field": "people_in_counties_no_hospital",
-            "title": "People in rural counties with no hospital",
-            "format": ","
-          }
-        ]
-      }
-    },
-    {
-      "data": {
-        "url": "data/web/fig1_closures.csv"
-      },
-      "transform": [
-        {
-          "filter": "datum.year <= upToYear"
-        }
-      ],
-      "mark": {
-        "type": "point",
-        "shape": "cross",
-        "size": 46,
-        "filled": true,
-        "color": "#7a3e12",
-        "stroke": "#ffffff",
-        "strokeWidth": 0.6
-      },
-      "encoding": {
-        "longitude": {
-          "field": "lon",
-          "type": "quantitative"
-        },
-        "latitude": {
-          "field": "lat",
-          "type": "quantitative"
-        },
-        "tooltip": [
-          {
-            "field": "hospital",
-            "title": "Closed hospital"
-          },
-          {
-            "field": "state",
-            "title": "State"
-          },
-          {
-            "field": "year",
-            "title": "Closed"
-          },
-          {
-            "field": "left",
-            "title": "Left behind"
-          }
-        ]
-      }
-    },
-    {
-      "data": {
-        "url": "data/web/fig1_closures.csv"
-      },
-      "transform": [
-        {
-          "filter": "datum.year <= upToYear"
-        },
-        {
-          "aggregate": [
+          "transform": [
             {
-              "op": "count",
-              "as": "n"
+              "filter": "datum.year <= upToYear"
+            },
+            {
+              "aggregate": [
+                {
+                  "op": "count",
+                  "as": "n"
+                }
+              ]
+            },
+            {
+              "calculate": "'\u271a ' + datum.n + ' rural hospital closures, 2005\u2013' + upToYear",
+              "as": "label"
             }
-          ]
-        },
-        {
-          "calculate": "'\u271a ' + datum.n + ' rural hospital closures, 2005\u2013' + upToYear",
-          "as": "label"
+          ],
+          "mark": {
+            "type": "text",
+            "align": "right",
+            "baseline": "bottom",
+            "fontSize": 12.5,
+            "fontWeight": 600,
+            "color": "#9c2b29",
+            "x": 313,
+            "y": 223
+          },
+          "encoding": {
+            "text": {
+              "field": "label"
+            }
+          }
         }
-      ],
-      "mark": {
-        "type": "text",
-        "align": "right",
-        "baseline": "bottom",
-        "fontSize": 14,
-        "fontWeight": 600,
-        "color": "#7a3e12",
-        "x": {
-          "expr": "width - 4"
-        },
-        "y": {
-          "expr": "height - 4"
-        }
-      },
-      "encoding": {
-        "text": {
-          "field": "label"
-        }
-      }
+      ]
     }
   ]
 }

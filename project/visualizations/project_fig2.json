@@ -63,7 +63,7 @@
     "bottom": 5
   },
   "data": {
-    "url": "data/web/fig2_distance.json"
+    "url": "data/fig2_distance.json"
   },
   "transform": [
     {
@@ -137,7 +137,7 @@
         "color": {
           "condition": {
             "test": "datum.state == 'All closures'",
-            "value": "#d99191"
+            "value": "#c0777e"
           },
           "value": "#cfe3e0"
         },
@@ -202,11 +202,11 @@
           "condition": [
             {
               "test": "datum.state == 'All closures' && datum.When == 'Before closure'",
-              "value": "#d99191"
+              "value": "#c0777e"
             },
             {
               "test": "datum.state == 'All closures' && datum.When == 'Today'",
-              "value": "#8b1a1a"
+              "value": "#9c2b29"
             }
           ],
           "field": "When",
@@ -218,8 +218,8 @@
               "Today"
             ],
             "range": [
-              "#8fcdc5",
-              "#0d4743"
+              "#679594",
+              "#1f4c48"
             ]
           },
           "legend": {
@@ -277,9 +277,9 @@
         "color": {
           "condition": {
             "test": "datum.state == 'All closures'",
-            "value": "#8b1a1a"
+            "value": "#9c2b29"
           },
-          "value": "#0d4743"
+          "value": "#1f4c48"
         }
       }
     }

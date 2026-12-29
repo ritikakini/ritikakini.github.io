@@ -42,16 +42,15 @@
     }
   },
   "title": {
-    "text": "What predicts a rural hospital closing?",
+    "text": "Which factors best predict a rural hospital closing?",
     "subtitle": [
-      "Strongest signal: Critical Access Hospital status. A random forest model compared 77 rural hospitals that closed",
-      "with 1568 that stayed open, using data from 2\u20134 years before closure.",
-      "Accuracy (cross-validated AUC): 0.85, where 0.5 is guessing and 1 is perfect.",
-      "Bar length = how much accuracy drops when that factor is scrambled. Hover over a bar for what it measures."
+      "Each factor's share of the predictive power of a random forest model that compared 77 rural hospitals",
+      "that closed with 1568 that stayed open, using data from 2\u20134 years before closure (accuracy, cross-validated AUC: 0.85).",
+      "By group: hospital type and size 54%, finances 20%, location 17%, ownership 9%."
     ]
   },
   "data": {
-    "url": "data/web/fig5_model.json"
+    "url": "data/fig5_model.json"
   },
   "width": "container",
   "height": {
@@ -63,7 +62,7 @@
   },
   "padding": {
     "left": 40,
-    "right": 30,
+    "right": 40,
     "top": 5,
     "bottom": 5
   },
@@ -71,18 +70,12 @@
     "y": {
       "field": "factor",
       "type": "nominal",
-      "sort": [
-        "Critical Access Hospital status",
-        "Total margin",
-        "Miles to the next hospital",
-        "Change in total margin",
-        "Number of beds",
-        "For-profit ownership",
-        "People served",
-        "Government ownership",
-        "Operating margin"
-      ],
       "title": null,
+      "sort": {
+        "field": "share",
+        "op": "max",
+        "order": "descending"
+      },
       "axis": {
         "domain": false,
         "ticks": false,
@@ -98,18 +91,41 @@
         "height": {
           "band": 0.7
         },
-        "cornerRadiusEnd": 2,
-        "color": "#1f7a72"
+        "cornerRadiusEnd": 2
       },
       "encoding": {
         "x": {
-          "field": "importance",
+          "field": "share",
           "type": "quantitative",
-          "title": "Importance (drop in AUC \u00d7 100 when scrambled)",
+          "title": "Share of the model's predictive power (%)",
           "axis": {
             "domain": false,
             "ticks": false,
             "grid": false
+          }
+        },
+        "color": {
+          "field": "group",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Hospital type and size",
+              "Finances",
+              "Location",
+              "Ownership"
+            ],
+            "range": [
+              "#1f7a72",
+              "#4b1f14",
+              "#9c2b29",
+              "#c0777e"
+            ]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "columnPadding": 24
           }
         },
         "tooltip": [
@@ -122,9 +138,18 @@
             "title": "What it measures"
           },
           {
-            "field": "importance",
-            "title": "Importance",
+            "field": "group",
+            "title": "Group"
+          },
+          {
+            "field": "share",
+            "title": "Share of predictive power (%)",
             "format": ".1f"
+          },
+          {
+            "field": "importance",
+            "title": "Drop in AUC \u00d7 100 when scrambled",
+            "format": ".2f"
           }
         ]
       }
@@ -137,15 +162,19 @@
         "fontSize": 12,
         "color": "#5b6573"
       },
+      "transform": [
+        {
+          "calculate": "format(datum.share, '.0f') + '%'",
+          "as": "share_label"
+        }
+      ],
       "encoding": {
         "x": {
-          "field": "importance",
+          "field": "share",
           "type": "quantitative"
         },
         "text": {
-          "field": "importance",
-          "type": "quantitative",
-          "format": ".1f"
+          "field": "share_label"
         }
       }
     }

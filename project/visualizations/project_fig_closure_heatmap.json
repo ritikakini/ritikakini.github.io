@@ -49,7 +49,7 @@
     ]
   },
   "data": {
-    "url": "data/web/fig_closure_heatmap.json"
+    "url": "data/fig_closure_heatmap.json"
   },
   "width": "container",
   "height": {
@@ -120,9 +120,10 @@
           "scale": {
             "domainMin": 1,
             "range": [
-              "#e9b8b0",
-              "#b84a3e",
-              "#6e1212"
+              "#e3c3c5",
+              "#c0777e",
+              "#9c2b29",
+              "#4b1f14"
             ]
           },
           "legend": {

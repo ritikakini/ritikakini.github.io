@@ -44,12 +44,12 @@
   "title": {
     "text": "Rural hospital closures per year, 2010\u20132025",
     "subtitle": [
-      "77 of the 138 closures in this period left nothing behind (dark red).",
+      "77 of the 138 closures in this period left nothing behind (darker bars).",
       "2021 is excluded because of the COVID-19 pandemic."
     ]
   },
   "data": {
-    "url": "data/web/fig3_closures.json"
+    "url": "data/fig3_closures.json"
   },
   "width": "container",
   "height": 300,
@@ -99,8 +99,8 @@
               "Some services kept"
             ],
             "range": [
-              "#8b1a1a",
-              "#d5dcdb"
+              "#4b1f14",
+              "#e0b8bb"
             ]
           },
           "legend": {

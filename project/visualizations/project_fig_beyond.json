@@ -43,14 +43,11 @@
   },
   "title": {
     "text": "Most rural residents live near a hospital, but far fewer live near a larger one",
-    "subtitle": [
-      "Residents by straight-line distance to the nearest hospital of any size, or to the nearest hospital with 50+ beds",
-      "(not a Critical Access Hospital). Bars beyond the distance you choose turn red. Use the slider and menus below."
-    ],
-    "offset": 50
+    "subtitle": "Distance from each resident to the nearest hospital of any size, or to the nearest one with 50+ beds.",
+    "offset": 14
   },
   "data": {
-    "url": "data/web/fig_beyond.json"
+    "url": "data/fig_beyond.json"
   },
   "width": "container",
   "height": 320,
@@ -281,7 +278,7 @@
             ],
             "range": [
               "#1f7a72",
-              "#8b1a1a"
+              "#9c2b29"
             ]
           },
           "legend": {
@@ -346,27 +343,98 @@
           "value": "share"
         },
         {
-          "calculate": "(place == 'United States' ? 'Across the US' : 'In ' + place) + ', ' + format(datum.any, '.1f') + '% of ' + (group == 'All residents' ? 'people' : lower(group)) + ' live more than ' + miles + ' miles from any hospital,|but ' + format(datum.large, '.1f') + '% live that far from a hospital with 50+ beds'",
-          "as": "label"
+          "calculate": "format(datum.any, '.1f') + '%'",
+          "as": "any_num"
+        },
+        {
+          "calculate": "format(datum.large, '.1f') + '%'",
+          "as": "large_num"
+        },
+        {
+          "calculate": "'of ' + (group == 'All residents' ? 'people' : lower(group)) + (place == 'United States' ? ' in the US' : ' in ' + place) + '|live more than ' + miles + ' miles from any hospital'",
+          "as": "any_text"
+        },
+        {
+          "calculate": "'of ' + (group == 'All residents' ? 'people' : lower(group)) + (place == 'United States' ? ' in the US' : ' in ' + place) + '|live more than ' + miles + ' miles from a hospital with 50+ beds'",
+          "as": "large_text"
         }
       ],
-      "mark": {
-        "type": "text",
-        "align": "left",
-        "baseline": "bottom",
-        "x": 0,
-        "y": -14,
-        "lineBreak": "|",
-        "lineHeight": 19,
-        "fontSize": 14,
-        "fontWeight": 600,
-        "color": "#8b1a1a"
-      },
-      "encoding": {
-        "text": {
-          "field": "label"
+      "layer": [
+        {
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "alphabetic",
+            "x": 0,
+            "y": -50,
+            "fontSize": 26,
+            "fontWeight": 700,
+            "color": "#9c2b29"
+          },
+          "encoding": {
+            "text": {
+              "field": "any_num"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "alphabetic",
+            "x": 0,
+            "y": -32,
+            "lineBreak": "|",
+            "lineHeight": 15,
+            "fontSize": 12.5,
+            "color": "#5b6573"
+          },
+          "encoding": {
+            "text": {
+              "field": "any_text"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "alphabetic",
+            "x": {
+              "expr": "width / 2"
+            },
+            "y": -50,
+            "fontSize": 26,
+            "fontWeight": 700,
+            "color": "#4b1f14"
+          },
+          "encoding": {
+            "text": {
+              "field": "large_num"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "alphabetic",
+            "x": {
+              "expr": "width / 2"
+            },
+            "y": -32,
+            "lineBreak": "|",
+            "lineHeight": 15,
+            "fontSize": 12.5,
+            "color": "#5b6573"
+          },
+          "encoding": {
+            "text": {
+              "field": "large_text"
+            }
+          }
         }
-      }
+      ]
     }
   ]
 }
