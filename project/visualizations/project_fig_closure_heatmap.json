@@ -1,0 +1,179 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "config": {
+    "font": "Source Sans 3, Segoe UI, Helvetica, Arial, sans-serif",
+    "view": {
+      "stroke": null
+    },
+    "background": null,
+    "title": {
+      "anchor": "start",
+      "color": "#1b2430",
+      "subtitleColor": "#5b6573",
+      "fontSize": 18,
+      "fontWeight": 600,
+      "subtitleFontSize": 13.5,
+      "subtitlePadding": 6,
+      "offset": 14
+    },
+    "axis": {
+      "labelColor": "#5b6573",
+      "titleColor": "#5b6573",
+      "gridColor": "#e1e3dc",
+      "domainColor": "#e1e3dc",
+      "tickColor": "#e1e3dc",
+      "labelFontSize": 12.5,
+      "titleFontSize": 12.5,
+      "titleFontWeight": "normal"
+    },
+    "legend": {
+      "labelColor": "#1b2430",
+      "titleColor": "#5b6573",
+      "labelFontSize": 13,
+      "titleFontSize": 12.5,
+      "titleFontWeight": "normal",
+      "symbolSize": 140,
+      "labelLimit": 400,
+      "columnPadding": 18
+    },
+    "text": {
+      "font": "Source Sans 3, Segoe UI, Helvetica, Arial, sans-serif",
+      "color": "#1b2430"
+    }
+  },
+  "title": {
+    "text": "Where and when rural hospitals closed, 2005\u20132025",
+    "subtitle": [
+      "Number of rural hospitals that closed in each state and year, for the 10 states with the most closures (116 of 195 closures nationally).",
+      "Darker = more closures. The busiest years nationally were 2015 and 2019 (17 closures). Hover over a square for the hospitals' names."
+    ]
+  },
+  "data": {
+    "url": "data/web/fig_closure_heatmap.json"
+  },
+  "width": "container",
+  "height": {
+    "step": 26
+  },
+  "autosize": {
+    "type": "fit-x",
+    "contains": "padding"
+  },
+  "padding": {
+    "left": 10,
+    "right": 10,
+    "top": 5,
+    "bottom": 5
+  },
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "ordinal",
+      "title": null,
+      "axis": {
+        "orient": "top",
+        "labelAngle": 0,
+        "domain": false,
+        "ticks": false,
+        "labelExpr": "datum.value % 5 == 0 ? datum.value : ''"
+      }
+    },
+    "y": {
+      "field": "state",
+      "type": "nominal",
+      "sort": [
+        "TX",
+        "TN",
+        "NC",
+        "CA",
+        "MO",
+        "OK",
+        "AL",
+        "GA",
+        "KS",
+        "FL"
+      ],
+      "title": null,
+      "axis": {
+        "domain": false,
+        "ticks": false,
+        "labelFontSize": 12.5
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "rect",
+        "stroke": "#ffffff",
+        "strokeWidth": 1.2
+      },
+      "encoding": {
+        "color": {
+          "condition": {
+            "test": "datum.closures == 0",
+            "value": "#f1f3f0"
+          },
+          "field": "closures",
+          "type": "quantitative",
+          "title": "Closures",
+          "scale": {
+            "domainMin": 1,
+            "range": [
+              "#e9b8b0",
+              "#b84a3e",
+              "#6e1212"
+            ]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "tickMinStep": 1,
+            "gradientLength": 160
+          }
+        },
+        "tooltip": [
+          {
+            "field": "state_name",
+            "title": "State"
+          },
+          {
+            "field": "year",
+            "title": "Year"
+          },
+          {
+            "field": "closures",
+            "title": "Closures"
+          },
+          {
+            "field": "hospitals",
+            "title": "Hospitals"
+          },
+          {
+            "field": "state_total",
+            "title": "State total, 2005\u20132025"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.closures > 1"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 11,
+        "fontWeight": 600,
+        "color": "#ffffff"
+      },
+      "encoding": {
+        "text": {
+          "field": "closures",
+          "type": "quantitative"
+        }
+      }
+    }
+  ]
+}
