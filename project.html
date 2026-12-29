@@ -68,12 +68,13 @@
         <p>[What Figure 3 shows]</p>
 
         <figure>
-            <div id="fig4" class="vega-chart"></div>
+            <div id="fig_beyond" class="vega-chart"></div>
             <figcaption>
-                Figure 4. Median total margin of rural hospitals in each of the five years before they closed (closures matched to CMS
-                records with cost-report data), compared with all rural hospitals that stayed open.
-                Sources: CMS Hospital Provider Cost Report; UNC Sheps Center.
-                Data: <a href="project/data/fig4_finances.json">JSON</a>.
+                Figure 4. Histogram of residents by straight-line distance from their census tract's population centre to the
+                nearest open acute care hospital, in 5-mile bands, as a share of rural and of urban residents. Bars beyond the distance
+                chosen with the slider are shown in red; the menu selects the US or a single state.
+                Rural = USDA nonmetro county. Sources: CMS Provider of Services file; Census Geocoder; 2020 Census tract population centres.
+                Data: <a href="project/data/fig_beyond.json">JSON</a>.
             </figcaption>
         </figure>
 
@@ -81,16 +82,29 @@
         <p>[What Figure 4 shows]</p>
 
         <figure>
-            <div id="fig5" class="vega-chart"></div>
+            <div id="fig4" class="vega-chart"></div>
             <figcaption>
-                Figure 5. Machine learning: factors that best distinguish rural hospitals that closed from those that stayed open,
-                ranked by permutation importance in a random forest classifier (5-fold cross-validation).
-                Sources: CMS Hospital Provider Cost Report; CMS Provider of Services file; UNC Sheps Center; 2020 Census. Data: <a href="project/data/fig5_model.json">JSON</a>.
+                Figure 5. Median total margin of rural hospitals in each of the five years before they closed (closures matched to CMS
+                records with cost-report data), compared with all rural hospitals that stayed open.
+                Sources: CMS Hospital Provider Cost Report; UNC Sheps Center.
+                Data: <a href="project/data/fig4_finances.json">JSON</a>.
             </figcaption>
         </figure>
 
         <!-- Your own commentary on Figure 5 -->
         <p>[What Figure 5 shows]</p>
+
+        <figure>
+            <div id="fig5" class="vega-chart"></div>
+            <figcaption>
+                Figure 6. Machine learning: factors that best distinguish rural hospitals that closed from those that stayed open,
+                ranked by permutation importance in a random forest classifier (5-fold cross-validation).
+                Sources: CMS Hospital Provider Cost Report; CMS Provider of Services file; UNC Sheps Center; 2020 Census. Data: <a href="project/data/fig5_model.json">JSON</a>.
+            </figcaption>
+        </figure>
+
+        <!-- Your own commentary on Figure 6 -->
+        <p>[What Figure 6 shows]</p>
 
         <!-- Empty figures show a "Chart coming soon" box until a chart is added -->
         <figure id="fig6"></figure>
@@ -130,8 +144,9 @@
     embed('#fig1', "project_fig1.json");
     embed('#fig2', "project_fig3.json");   // closures per year
     embed('#fig3', "project_fig2.json");   // distance before and after closure
-    embed('#fig4', "project_fig4.json");   // finances before closure
-    embed('#fig5', "project_fig5.json");   // machine learning: what predicts closure
+    embed('#fig_beyond', "project_fig_beyond.json");   // people far from a hospital (slider)
+    embed('#fig4', "project_fig4.json");   // Figure 5: finances before closure
+    embed('#fig5', "project_fig5.json");   // Figure 6: machine learning
 </script>
 </body>
 </html>
