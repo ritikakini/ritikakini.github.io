@@ -403,3 +403,13 @@ footer { color: var(--muted); font-size: 0.85rem; margin-top: 48px; }
 
 /* When a footnote link is clicked, stop the source sitting under the top of the window */
 .project [id^="ref"], .project [id^="cite"] { scroll-margin-top: 80px; }
+
+
+
+/* Wider text: paragraphs, lists, captions and explanation boxes */
+.project p,
+.project .numbered,
+.project figcaption,
+.project .explain p {
+    max-width: 80ch;
+}
