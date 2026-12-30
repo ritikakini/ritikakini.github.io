@@ -374,3 +374,18 @@ footer { color: var(--muted); font-size: 0.85rem; margin-top: 48px; }
 .project .map-controls input[type="range"] { accent-color: #9c2b29; vertical-align: middle; }   /* dark coral */
 .project .map-controls .vega-bind-name { display: block; margin-bottom: 4px; }
 .project .map-controls input[type="range"] { width: 70%; }
+/* Two figures in one section: space between the first explanation box and the second chart */
+.project .chart-section .second-figure { margin-top: 48px; }
+/* Introduction above each chart */
+.project .lead { margin: 0 0 20px; max-width: 68ch; }
+.project .second-figure figure { margin-top: 0; }
+
+/* Bold subheading inside a written section (e.g. under Aims) */
+.project .subheading {
+    font-family: var(--body);
+    font-weight: 700;
+    font-size: 1.15rem;
+    line-height: 1.4;
+    color: var(--ink);
+    margin: 0 0 10px;
+}
