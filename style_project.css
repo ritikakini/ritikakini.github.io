@@ -411,5 +411,5 @@ footer { color: var(--muted); font-size: 0.85rem; margin-top: 48px; }
 .project .numbered,
 .project figcaption,
 .project .explain p {
-    max-width: 80ch;
+    max-width: 85ch;
 }
