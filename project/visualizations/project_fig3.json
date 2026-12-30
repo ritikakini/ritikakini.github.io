@@ -45,6 +45,7 @@
     "text": "Rural hospital closures per year, 2010\u20132025",
     "subtitle": [
       "77 of the 138 closures in this period left nothing behind (darker bars).",
+      "The % above each bar is the share of that year's closures that left nothing behind.",
       "2021 is excluded because of the COVID-19 pandemic."
     ]
   },
@@ -133,23 +134,36 @@
     {
       "transform": [
         {
+          "calculate": "datum.outcome == 'Nothing left' ? 1 : 0",
+          "as": "is_nothing"
+        },
+        {
           "aggregate": [
             {
               "op": "count",
               "as": "total"
+            },
+            {
+              "op": "sum",
+              "field": "is_nothing",
+              "as": "nothing"
             }
           ],
           "groupby": [
             "Closure Year"
           ]
+        },
+        {
+          "calculate": "round(datum.nothing / datum.total * 100) + '%'",
+          "as": "pct_label"
         }
       ],
       "mark": {
         "type": "text",
         "dy": -7,
         "fontSize": 12.5,
-        "fontWeight": 600,
-        "color": "#1b2430"
+        "fontWeight": 700,
+        "color": "#4b1f14"
       },
       "encoding": {
         "y": {
@@ -157,9 +171,26 @@
           "type": "quantitative"
         },
         "text": {
-          "field": "total",
-          "type": "quantitative"
-        }
+          "field": "pct_label"
+        },
+        "tooltip": [
+          {
+            "field": "Closure Year",
+            "title": "Year"
+          },
+          {
+            "field": "total",
+            "title": "Closures"
+          },
+          {
+            "field": "nothing",
+            "title": "Left nothing behind"
+          },
+          {
+            "field": "pct_label",
+            "title": "Share left nothing"
+          }
+        ]
       }
     }
   ]
