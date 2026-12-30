@@ -421,3 +421,22 @@ footer { color: var(--muted); font-size: 0.85rem; margin-top: 48px; }
 .project .numbered,
 .project figcaption,
 .project .explain p { max-width: none; }
+
+/* Figure introductions as bold subheadings (same style as the Aims subheading) */
+.project .lead {
+    font-family: var(--body);
+    font-weight: 700;
+    font-size: 1.15rem;
+    line-height: 1.4;
+    color: var(--ink);
+    max-width: none;
+    margin: 0 0 18px;
+}
+
+/* Bold all section headings (Aims, Data, Tools, Conclusions, Sources) and the small labels */
+.project h2 { font-weight: 700; }
+.project .explain h3,
+.project .eyebrow { font-weight: 700; }
+
+/* "Questions of Interest" (and any other .subheading): italic instead of bold */
+.project .subheading { font-weight: 400; font-style: italic; }
