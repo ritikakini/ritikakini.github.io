@@ -389,3 +389,17 @@ footer { color: var(--muted); font-size: 0.85rem; margin-top: 48px; }
     color: var(--ink);
     margin: 0 0 10px;
 }
+
+
+/* Footnote numbers in the text */
+.project sup.fn { font-size: 0.7em; line-height: 0; margin-left: 1px; }
+.project sup.fn a { color: var(--accent); font-weight: 700; text-decoration: none; }
+.project sup.fn a:hover { text-decoration: underline; }
+
+/* Sources list at the end of the page */
+.project .sources li { font-size: 0.9rem; color: var(--muted); }
+.project .sources a { color: var(--accent); }
+.project .sources .back { margin-left: 6px; text-decoration: none; }
+
+/* When a footnote link is clicked, stop the source sitting under the top of the window */
+.project [id^="ref"], .project [id^="cite"] { scroll-margin-top: 80px; }
