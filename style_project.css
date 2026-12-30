@@ -440,3 +440,26 @@ footer { color: var(--muted); font-size: 0.85rem; margin-top: 48px; }
 
 /* "Questions of Interest" (and any other .subheading): italic instead of bold */
 .project .subheading { font-weight: 400; font-style: italic; }
+
+/* Figure introductions: larger and teal, so they stand apart from the chart titles */
+.project .lead {
+    font-size: 1.4rem;
+    line-height: 1.35;
+    color: var(--accent);
+    margin: 0 0 24px;
+}
+.project .lead { color: #1f4c48; }   /* darker teal: DMC 3847 dark teal green */
+.project .eyebrow::before { background: #1f4c48; }   /* short bar in front of "FIGURE N": dark teal */
+/* Bigger bar in front of "FIGURE N", in a very slightly lighter dark teal (matching the figure introductions) */
+.project .eyebrow::before { background: #29595a; }
+.project .lead { color: #29595a; }
+
+
+/* Figure introductions (the teal questions above each chart): larger, in small capitals */
+.project .lead {
+    font-size: 1.6rem;
+    line-height: 1.3;
+    font-variant-caps: small-caps;
+    text-transform: capitalize;      /* capital first letter on every word */
+    letter-spacing: 0.02em;
+}
