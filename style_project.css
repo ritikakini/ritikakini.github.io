@@ -454,3 +454,17 @@ footer { color: var(--muted); font-size: 0.85rem; margin-top: 48px; }
 .project .eyebrow::before { background: #29595a; }
 .project .lead { color: #29595a; }
 
+
+/* Bulleted list inside a written section (e.g. Data) */
+.project .bulleted {
+    max-width: 80ch;
+    margin: 0 0 16px;
+    padding-left: 1.4em;
+}
+.project .bulleted li {
+    margin-bottom: 8px;
+    padding-left: 4px;
+}
+.project .bulleted li::marker {
+    color: #29595a;
+}
