@@ -171,25 +171,61 @@
             </div>
         </section>
 
-        <section class="text-section" id="data">
-            <h2>Data</h2>
-            <!-- Your own writing: sources, how you accessed them, automation and replication -->
-            <p>[Your data section]</p>
-        </section>
+    <section class="text-section" id="data">
+        <h2>Data</h2>
+        <!-- Optional: one sentence introducing your sources -->
+        <p>Data was sourced from:</p>
+    
+    <ul class="bulleted">
+        <li><a href="https://www.census.gov/geographies/reference-files/time-series/geo/centers-population.html" target="_blank">2020 Census tract population centers</a>,
+            <a href="https://www.ers.usda.gov/data-products/rural-urban-continuum-codes" target="_blank">USDA Rural-Urban Codes 2023</a>, and
+            <a href="https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html" target="_blank">Census Gazetteer</a>:
+            These data sources were downloaded and used for geolocation, mapping, etc.</li>
+        <li><a href="https://geocoding.geo.census.gov/geocoder/" target="_blank">Census Geocoder</a>: Accessed coordinates of hospital addresses via API</li>
+        <li><a href="https://data.cms.gov/provider-characteristics/hospitals-and-other-facilities/provider-of-services-file-hospital-non-hospital-facilities" target="_blank">CMS Provider of Services</a>: Accessed via API from data.cms.gov, provides data on US hospital types, beds, location, etc -- automated and updated quarterly.</li>
+        <li><a href="https://data.cms.gov/provider-compliance/cost-report/hospital-provider-cost-report" target="_blank">CMS Hospital Provider Cost Reports 2011-2024</a>: Accessed via API, provides finance information.</li>
+        <li><a href="https://www.shepscenter.unc.edu/programs-projects/rural-health/rural-hospital-closures/" target="_blank">UNC Sheps Center</a>: Scraped page to retrieve rural hospital closures</li>
+    </ul>
+            
+        </ul>
+
 
         <section class="text-section" id="tools">
             <h2>Tools</h2>
             <!-- Your own writing: cleaning and analysis approach, challenges, how you solved them -->
-            <p>[Your tools section]</p>
+            <p>This project was created using Python in a Jupyter Notebook (uploaded to Google Colab for access). I used packages 
+            such as, scikit-learn and pandas to conduct my analysis. The charts are created in Vega-Lite usind data from the notebook.
+
+            <p><strong>Challenges:</strong></p>
+            <ul class="bulleted">
+                <li>Some hospitals in UNC Sheps closures had names but no ID. To solve this, I matched the names to CMS records to capture as many
+                    matches as possible- 183 of 198 matched.</li>
+                <li>There is no data on exact travel routes so I am not able to account for road-based distance. Therefore, the straight-line distance estimates
+                    provide distance measures that are lower than the actual travel time.</li>
+                <li>Capturing hospital services also proved to be difficult-- there is no clear way to measure access to "expanded" services. To tackle this, I
+                    used a threshold of 50 beds as an approximation for hospital service capability.</li>
+            </ul>
         </section>
 
-        <section class="text-section" id="conclusions">
-            <h2>Conclusions</h2>
-            <!-- Your own writing -->
-            <p>[Your conclusions]</p>
-        </section>
-
-        
+    <section class="text-section" id="conclusions">
+        <h2>Conclusions</h2>
+        <p>Answering the Questions of Interest:</p>
+        <ol class="numbered">
+            <li>Closures have slowed in the past 5 years after peaking in 2013-2020. However, these closures are increasingly leaving no care behind.</li>
+            <li>For 4.2 million people, the distance to another hospital doubled when their rural hospital closed. 35% of rural residents live 20+ miles from
+            a hospital with 50+ beds. 504 rural counties have no hospital.</li>
+            <li>Hospital closures are not random. A random forest model, with an AUC of 0.85, shows that Critical Access status holds the strongest predictive power,
+                with finances and location also influencing closure risk.</li>
+        </ol>
+        <p>Small rural hospitals that do not have Critical Access status may be at risk of closure in coming years. So what is next?</p>
+        <ul class="bulleted">
+            <li>Analyze using driving time/distance instead of straight line distance</li>
+            <li>Connect to service data-- Do these closures impact certain types of care disproportionately (ex. ICU)?</li>
+            <li>How does the current political climate play into this (ex. Access to family planning resources in rural areas)</li>
+            <li>Can the model predict exactly which hospitals are at risk of closure?</li>
+        </ul>
+    </section>
+            
         <section class="text-section" id="sources">
             <h2>Sources</h2>
             <ol class="numbered sources">
