@@ -42,7 +42,7 @@
     }
   },
   "title": {
-    "text": "Which factors best predict a rural hospital closing?",
+    "text": "What factors are most associated with whether a rural hospital closes or stays open?",
     "subtitle": [
       "Each factor's share of the predictive power of a random forest model that compared 77 rural hospitals",
       "that closed with 1568 that stayed open, using data from 2\u20134 years before closure (accuracy, cross-validated AUC: 0.85).",

@@ -42,9 +42,9 @@
     }
   },
   "title": {
-    "text": "Where and when rural hospitals closed, 2005\u20132025",
+    "text": "Where and when rural hospitals closed, 2005\u20132026",
     "subtitle": [
-      "Number of rural hospitals that closed in each state and year, for the 10 states with the most closures (116 of 195 closures nationally).",
+      "Number of rural hospitals that closed in each state and year, for the 10 states with the most closures (116 of 198 closures nationally).",
       "Darker = more closures. The busiest years nationally were 2015 and 2019 (17 closures). Hover over a square for the hospitals' names."
     ]
   },
@@ -152,7 +152,7 @@
           },
           {
             "field": "state_total",
-            "title": "State total, 2005\u20132025"
+            "title": "State total, 2005\u20132026"
           }
         ]
       }
